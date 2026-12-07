@@ -177,6 +177,11 @@ class EpreuveParser
             ['A', 'AB', 'ABD', 'DNF', 'MED', 'F', 'DNS', 'ABS', 'E', 'EXC', 'EXCL', 'DSQ', 'X']);
     }
 
+    private function isPoolAbsent(string $statut): bool
+    {
+        return in_array(strtoupper(trim($statut)), ['DNS', 'ABS'], true);
+    }
+
     private function parsePoules(): array
 {
     $attr       = $this->xml->attributes();
@@ -228,13 +233,17 @@ class EpreuveParser
 
         // Classement global du tour
         $classementTour = [];
+        $absents = [];
+        $ayantTire = [];
         foreach ($tour->Tireur ?? [] as $t) {
             $ta2 = $t->attributes();
             $ref = (int)($ta2['REF'] ?? 0);
+            $statut = (string)($ta2['Statut'] ?? '');
+            if ($this->isPoolAbsent($statut)) $absents[$ref] = true;
             $classementTour[$ref] = [
                 'ref'       => $ref,
                 'rangFinal' => (int)($ta2['RangFinal'] ?? 0),
-                'statut'    => (string)($ta2['Statut'] ?? ''),
+                'statut'    => $statut,
             ];
         }
 
@@ -252,7 +261,10 @@ class EpreuveParser
             foreach ($poule->Tireur ?? [] as $t) {
                 $ta2 = $t->attributes();
                 $ref = (int)($ta2['REF'] ?? 0);
-                $classementTour[$ref] ??= ['ref' => $ref, 'rangFinal' => (int)($ta2['RangFinal'] ?? 0), 'statut' => (string)($ta2['Statut'] ?? ((int)($ta2['NbMatches'] ?? 0) > 0 ? '' : ($tireursIndex[$ref]['statut'] ?? '')))];
+                $nbMatches = (int)($ta2['NbMatches'] ?? 0);
+                if ($nbMatches > 0) $ayantTire[$ref] = true;
+                if ($this->isPoolAbsent((string)($ta2['Statut'] ?? ''))) $absents[$ref] = true;
+                $classementTour[$ref] ??= ['ref' => $ref, 'rangFinal' => (int)($ta2['RangFinal'] ?? 0), 'statut' => (string)($ta2['Statut'] ?? ($nbMatches > 0 ? '' : ($tireursIndex[$ref]['statut'] ?? '')))];
                 $tireursDansPoule[] = [
                     'ref'          => $ref,
                     'inactive' => $this->isPoolInactive((string)($ta2['Statut'] ?? ''), $classementTour[$ref]['statut'] ?? '', (int)($ta2['NbMatches'] ?? 0) > 0 ? '' : ($tireursIndex[$ref]['statut'] ?? '')),
@@ -292,6 +304,12 @@ class EpreuveParser
                 'scores'   => $scores,
                 'avecResultats' => count($tireursDansPoule) > 0,
             ];
+        }
+
+        foreach (array_keys($classementTour) as $ref) {
+            if (isset($absents[$ref]) || (!isset($ayantTire[$ref]) && $this->isPoolAbsent($tireursIndex[$ref]['statut'] ?? ''))) {
+                unset($classementTour[$ref]);
+            }
         }
 
         $tours[] = [
@@ -457,7 +475,7 @@ class EpreuveParser
         $id   = (int)($ta['ID'] ?? 0);
         $club = trim((string)($ta['Club'] ?? ''));
 
-        $statut = (string)($ta['Statut'] ?? '');
+        $statut = strtoupper(trim((string)($ta['Statut'] ?? '')));
 
         $tireurs[] = [
             'id'             => $id,
@@ -473,7 +491,9 @@ class EpreuveParser
         ];
     }
         
-        $ordreStatut = ['' => 0, 'N' =>0,'Q' => 0, 'DNS' => 1, 'MED' => 2, 'A' => 3, 'F' => 4, 'E' => 5];
+        $ordreStatut = ['' => 0, 'N' => 0, 'Q' => 0,
+            'A' => 0, 'AB' => 0, 'ABD' => 0, 'DNF' => 0, 'MED' => 0,
+            'DNS' => 1, 'ABS' => 1, 'F' => 2, 'E' => 3];
         usort($tireurs, function($a, $b) use ($ordreStatut) {
             $oa = $ordreStatut[$a['statut']] ?? 99;
             $ob = $ordreStatut[$b['statut']] ?? 99;
@@ -571,7 +591,7 @@ class EpreuveParser
     // Extraction phases / tableaux / matches
     // -------------------------------------------------------------------------
 
-    private function extractParcoursPhases(int $tireurId, array $tireursIndex, string $sexe, string $node = 'Tireur'): array
+    private function extractParcoursPhases(int $tireurId, array $tireursIndex, string $sexe, string $node = 'Tireur', array $detailsMatchs = []): array
     {
         $result = [];
 
@@ -608,7 +628,7 @@ class EpreuveParser
 
                     $matches = [];
                     foreach ($poule->Match ?? [] as $match) {
-                        $matchData = $this->extractMatchForTireur($match, $tireurId, $tireursIndex, $sexe, $node);
+                        $matchData = $this->extractMatchForTireur($match, $tireurId, $tireursIndex, $sexe, $node, $detailsMatchs);
                         if ($matchData !== null) {
                             $matches[] = $matchData;
                         }
@@ -636,7 +656,7 @@ class EpreuveParser
         return $result;
     }
 
-    private function extractParcoursTableaux(int $tireurId, array $tireursIndex, string $sexe, string $node = 'Tireur'): array
+    private function extractParcoursTableaux(int $tireurId, array $tireursIndex, string $sexe, string $node = 'Tireur', array $detailsMatchs = []): array
     {
         $result = [];
 
@@ -648,7 +668,7 @@ class EpreuveParser
 
                     $matches = [];
                     foreach ($tableau->Match ?? [] as $match) {
-                        $matchData = $this->extractMatchForTireur($match, $tireurId, $tireursIndex, $sexe, $node);
+                        $matchData = $this->extractMatchForTireur($match, $tireurId, $tireursIndex, $sexe, $node, $detailsMatchs);
                         if ($matchData !== null) {
                             $matches[] = $matchData;
                         }
@@ -690,7 +710,8 @@ class EpreuveParser
         int $tireurId,
         array $tireursIndex,
         string $sexe,
-        string $node = 'Tireur'
+        string $node = 'Tireur',
+        array $detailsMatchs = []
     ): ?array {
         $self     = null;
         $opponent = null;
@@ -734,6 +755,10 @@ class EpreuveParser
 
         if ($opponent !== null && $opponent['ref'] > 0 && $nomAdversaire === null) $nomAdversaire = ($node === 'Equipe' ? 'Equipe ' : 'Tireur ') . $opponent['ref'];
 
+        $detailEquipe = $detailsMatchs
+            ? ($detailsMatchs[dom_import_simplexml($match)->getNodePath()] ?? null)
+            : null;
+
         return [
             'resultat'       => $this->matchResultText($self['statut']),
             'resultat_class' => $this->matchResultClass($self['statut']),
@@ -741,6 +766,7 @@ class EpreuveParser
             'nation'         => $nation,
             'score_self'     => $scoreSelf,
             'score_opp'      => $scoreOpp,
+            'detailEquipe'   => !empty($detailEquipe['assauts']) ? $detailEquipe : null,
             'phrase'         => null,
         ];
     }
@@ -837,9 +863,8 @@ class EpreuveParser
         ''      => 'Présent',
         'N'     => 'Présent',
         'Q'     => 'Présent',
-        'DNS'   => 'Absent',
-        'MED'   => 'Abandon',
-        'A'     => 'Abandon',
+        'DNS', 'ABS' => 'Absent',
+        'A', 'AB', 'ABD', 'DNF', 'MED' => 'Abandon',
         'E'     => 'Exclusion',
         'F'     => 'Forfait',
         default => $code,

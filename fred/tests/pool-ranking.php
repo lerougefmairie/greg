@@ -15,6 +15,14 @@ checkRank($r['rows'][2]['decision']==='eliminated'&&$r['rows'][0]['td']-$r['rows
 checkRank(!str_contains(fredPoolRankingTable($r),'%'),'Pourcentages retires au classement complet');
 $p['results']=['1-2'=>['score_a'=>5,'score_b'=>3],'1-3'=>['score_a'=>3,'score_b'=>5],'2-3'=>['score_a'=>5,'score_b'=>3]];$tie=fredPoolRanking($records($p));checkRank($tie['ties']&&$tie['rows'][0]['decision']==='tie','Ex aequo au seuil sans departage arbitraire');
 $p['member_statuses']=[3=>'DNS'];$r=fredPoolRanking($records($p));checkRank($r['rows'][2]['status']==='DNS'&&$r['rows'][2]['m']===0,'DNS exclu des matchs et de la qualification');
+unset($p['member_statuses']);
+$presence = ['id'=>3,'kind'=>'inscrits','payload'=>json_encode(['presence'=>'no','ranking'=>1])];
+$apresAbsence = fredPoolRanking([...$records($p), $presence]);
+checkRank($apresAbsence['played']===1&&$apresAbsence['quota']===2&&$apresAbsence['rows'][2]['status']==='DNS','Absence déclarée après le tirage prise en compte');
+checkRank(!str_contains(fredPoolRankingTable($apresAbsence),'TIREUR 3'),'Aucune place affichée pour un absent malgré son classement initial');
+$presence['payload']=json_encode(['presence'=>'yes','ranking'=>1]);
+$deRetour = fredPoolRanking([...$records($p), $presence]);
+checkRank($deRetour['played']===3&&str_contains(fredPoolRankingTable($deRetour),'TIREUR 3'),'La présence restaurée rend au tireur son classement');
 $c=['name'=>'Championnat - Classement des poules','competition_date'=>'2027-01-15','weapon'=>'Fleuret','category'=>'M17','gender'=>'Mixte'];
 $html=fredReportCss().fredReportHeader($c,'Classement Poules').'<p>Classement provisoire</p>'.fredPoolRankingTable(fredPoolRanking($records(['number'=>1,'members'=>$members,'matches'=>[[1,2],[1,3],[2,3]],'results'=>['1-2'=>['score_a'=>5,'score_b'=>2]]])));
 $pdf=fredReportPdf($c,'Classement Poules',$html,true);checkRank($pdf->page===1,'PDF classement sur une page');if(isset($argv[1]))file_put_contents($argv[1],$pdf->Output('','S'));

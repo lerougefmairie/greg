@@ -8,12 +8,19 @@ function fredRankingScore(array &$rows,int $a,int $b,array $s): void {
  foreach([[$a,$x,$y,$winner==='a'],[$b,$y,$x,$winner==='b']] as [$id,$td,$tr,$win]){$rows[$id]['m']++;$rows[$id]['td']+=$td;$rows[$id]['tr']+=$tr;$rows[$id]['v']+=(int)$win;}
 }
 function fredPoolRanking(array $records): array {
- $rows=[];$pending=[];$meta=null;$poolCount=0;
- foreach($records as $r)if($r['kind']==='pool_round')$meta=json_decode($r['payload'],true);
+ $rows=[];$pending=[];$meta=null;$poolCount=0;$absents=[];
+ foreach($records as $r){
+  if($r['kind']==='pool_round')$meta=json_decode($r['payload'],true);
+  if($r['kind']==='inscrits'&&(json_decode($r['payload'],true)['presence']??'')==='no')$absents[(int)$r['id']]=true;
+ }
  if(!$meta)return ['rows'=>[],'complete'=>false,'quota'=>0,'ties'=>false,'meta'=>null,'played'=>0,'total'=>0];
  $formula=$meta['formula'];$roundIndex=max(0,(int)($meta['round']??1)-1);$round=$formula['rounds'][$roundIndex];
  foreach($records as $r){if($r['kind']!=='pool')continue;$p=json_decode($r['payload'],true);$poolCount++;
-  foreach($p['members'] as $m){$id=(int)$m['record_id'];$rows[$id]=[...$m,'v'=>0,'m'=>0,'td'=>0,'tr'=>0,'status'=>$p['member_statuses'][$id]??''];}
+  foreach($p['members'] as $m){
+   $id=(int)$m['record_id'];
+   if(isset($absents[$id])&&empty($p['member_statuses'][$id]))$p['member_statuses'][$id]='DNS';
+   $rows[$id]=[...$m,'v'=>0,'m'=>0,'td'=>0,'tr'=>0,'status'=>$p['member_statuses'][$id]??''];
+  }
   foreach(fredPoolActiveMatches($p) as [$a,$b]){$left=(int)$p['members'][$a-1]['record_id'];$right=(int)$p['members'][$b-1]['record_id'];$score=$p['results'][$a.'-'.$b]??null;
    if($score!==null)fredRankingScore($rows,$left,$right,$score);else $pending[]=[$left,$right];
   }
@@ -43,7 +50,7 @@ function fredPoolRanking(array $records): array {
 function fredPoolRankingTable(array $ranking): string {
  $e=static fn($s)=>htmlspecialchars((string)$s,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');$html='<table class="table table-striped"><thead><tr>';
  foreach(['Place','Nom','Prénom','Pays','Club','V/M','TD','TR','Indice','Qualification'] as $label)$html.='<th>'.$label.'</th>';$html.='</tr></thead><tbody>';
- $shown=0;$displayPlace=0;$displayPrevious=null;foreach($ranking['rows'] as $r){if(($r['played_current']??$r['m'])<1)continue;if($r['status']===''){$shown++;if($displayPrevious===null||fredRankingCompare($displayPrevious,$r)!==0)$displayPlace=$shown;$r['place']=$displayPlace;$displayPrevious=$r;}$red=$r['decision']==='eliminated';$status=$r['status']!==''?$r['status']:($r['decision']==='tie'?'Départage requis':($red?'Éliminé':'Qualifié'));
+ $shown=0;$displayPlace=0;$displayPrevious=null;foreach($ranking['rows'] as $r){if($r['status']==='DNS'||($r['played_current']??$r['m'])<1)continue;if($r['status']===''){$shown++;if($displayPrevious===null||fredRankingCompare($displayPrevious,$r)!==0)$displayPlace=$shown;$r['place']=$displayPlace;$displayPrevious=$r;}$red=$r['decision']==='eliminated';$status=$r['status']!==''?$r['status']:($r['decision']==='tie'?'Départage requis':($red?'Éliminé':'Qualifié'));
   if(!$ranking['complete']&&$r['status']==='')$status=($red?'Éliminé estimé':'Qualifié estimé').' - '.($red?100-$r['probability']:$r['probability']).'% '.($red?'élimination':'qualification');
   $html.='<tr'.($red?' style="color:#a4262c;background-color:#fff0f0"':'').'><td>'.($r['place']??'-').'</td><td>'.$e($r['last_name']).'</td><td>'.$e($r['first_name']).'</td><td>'.$e($r['nation']??'').'</td><td>'.$e($r['club']??'').'</td><td title="'.$r['v'].' victoire(s) / '.$r['m'].' match(s)">'.($r['m']?number_format($r['v']/$r['m'],3,',',''):'-').'</td><td>'.$r['td'].'</td><td>'.$r['tr'].'</td><td>'.($r['td']-$r['tr']).'</td><td>'.$e($status).'</td></tr>';
  }return $html.'</tbody></table>';

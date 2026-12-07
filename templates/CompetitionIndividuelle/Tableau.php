@@ -169,22 +169,6 @@ if (!function_exists('tabNiv')) {
   }
 }
 ?>
-<!DOCTYPE html>
-<html lang="fr">
-<?php require __DIR__ . '/../_head.php'; ?>
-<body class="competition-page competition-tableau bracket-individual">
-  <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.3/jquery.min.js"></script>
-  <script src="js/bootstrap.min.js"></script>
-  <script type="text/javascript" src="js/jquery.tablesorter.min.js"></script>
-  <script src="js/sorttable.js"></script>
-  <?php $activeMode = 'Tableau';
-  require __DIR__ . '/../_navbar.php'; ?>
-<main class="competition-layout">
-  <div>
-    <center>
-      <?php require __DIR__ . '/../_competition_view_heading.php'; ?>
-    </center>
-  </div>
   <?php
   if (!function_exists('bracketHasParticipants')) {
     function bracketHasParticipants(array $suite, int $size, int $matchId, int $maxSize): bool
@@ -230,7 +214,32 @@ if (!function_exists('tabNiv')) {
     }
   }
   $colors = ['#9bbfdf', '#a4ceb4', '#e3cf8d', '#dfabab', '#555d68'];
-  foreach (($data['suites'] ?? []) as $suite):
+  $suites = $data['suites'] ?? [];
+  $suiteTableau16 = null;
+  foreach ($suites as $numeroSuite => $suite) {
+    if ((int)($suite['taillePrincipale'] ?? 0) >= 16 && bracketHasParticipants($suite, 2, 1, 16)) {
+      $suiteTableau16 = $numeroSuite;
+      break;
+    }
+  }
+  ?>
+<!DOCTYPE html>
+<html lang="fr">
+<?php require __DIR__ . '/../_head.php'; ?>
+<body class="competition-page competition-tableau bracket-individual">
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.3/jquery.min.js"></script>
+  <script src="js/bootstrap.min.js"></script>
+  <script type="text/javascript" src="js/jquery.tablesorter.min.js"></script>
+  <script src="js/sorttable.js"></script>
+  <?php $activeMode = 'Tableau';
+  require __DIR__ . '/../_navbar.php'; ?>
+<main class="competition-layout">
+  <div>
+    <center>
+      <?php require __DIR__ . '/../_competition_view_heading.php'; ?>
+    </center>
+  </div>
+  <?php foreach ($suites as $numeroSuite => $suite):
     $suite['_params'] = $params;
     $maxSize = (int)($suite['taillePrincipale'] ?? 0);
     if ($maxSize < 2) continue;
@@ -259,7 +268,8 @@ if (!function_exists('tabNiv')) {
     }
   ?>
     <?php if ($upper !== ''): ?>
-    <section class="cbb table-responsive vue bracket-continuous" style="--bracket-row-height:<?= $rowHeight ?>px" tabindex="0" role="region" aria-label="<?= h($title ?: 'Tableau') ?>">
+    <?php $ancreTableau16 = $numeroSuite === $suiteTableau16 && $maxSize === 16; ?>
+    <section<?= $ancreTableau16 ? ' id="tableau-16"' : '' ?> class="cbb table-responsive vue bracket-continuous" style="--bracket-row-height:<?= $rowHeight ?>px<?= $ancreTableau16 ? ';scroll-margin-top:85px' : '' ?>" tabindex="0" role="region" aria-label="<?= h($title ?: 'Tableau') ?>">
       <?php if ($title !== '' && mb_strtolower($title, 'UTF-8') !== 'tableau direct'): ?>
         <h3><?= h($title) ?></h3>
       <?php endif; ?>
@@ -267,7 +277,8 @@ if (!function_exists('tabNiv')) {
     </section>
     <?php endif; ?>
     <?php if ($lower !== ''): ?>
-      <section class="cbb table-responsive vue bracket-continuous" style="--bracket-row-height:<?= $rowHeight ?>px" tabindex="0" role="region" aria-label="<?= h(($title ? $title . ' - ' : '') . 'Tableau 16') ?>">
+      <?php $ancreTableau16 = $numeroSuite === $suiteTableau16; ?>
+      <section<?= $ancreTableau16 ? ' id="tableau-16"' : '' ?> class="cbb table-responsive vue bracket-continuous" style="--bracket-row-height:<?= $rowHeight ?>px<?= $ancreTableau16 ? ';scroll-margin-top:85px' : '' ?>" tabindex="0" role="region" aria-label="<?= h(($title ? $title . ' - ' : '') . 'Tableau 16') ?>">
         <?php if ($upper === '' && $title !== '' && mb_strtolower($title, 'UTF-8') !== 'tableau direct'): ?><h3><?= h($title) ?></h3><?php endif; ?>
         <h3>Tableau 16</h3>
         <?= $lower ?>

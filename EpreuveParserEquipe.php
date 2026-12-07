@@ -350,7 +350,7 @@ trait EpreuveParserEquipeTrait
             'equipes'      => $equipes,
         ];
     }
-    /** Les rencontres conservent leur ordre XML et leur contexte, y compris les matchs de classement. */
+    /** Indexe les rencontres par nœud XML, car les ID peuvent se répéter entre poules et tableaux. */
     private function collectMatchsPE(): array
     {
         $equipes = $this->buildEquipesIndex();
@@ -361,7 +361,7 @@ trait EpreuveParserEquipeTrait
                 foreach ($phase->Poule ?? [] as $poule) {
                     foreach ($poule->Match ?? [] as $match) {
                         if (!$this->parcoursMatchPlayed($match, 'Equipe')) continue;
-                        $matchs[] = $this->describeMatchPE($match, $equipes, $arbitres,
+                        $matchs[dom_import_simplexml($match)->getNodePath()] = $this->describeMatchPE($match, $equipes, $arbitres,
                             'Tour ' . (string)$phase['ID'] . ' - Poule ' . (string)$poule['ID'], $poule);
                     }
                 }
@@ -370,7 +370,7 @@ trait EpreuveParserEquipeTrait
                     foreach ($suite->Tableau ?? [] as $tableau) {
                         foreach ($tableau->Match ?? [] as $match) {
                             if (!$this->parcoursMatchPlayed($match, 'Equipe')) continue;
-                            $matchs[] = $this->describeMatchPE($match, $equipes, $arbitres,
+                            $matchs[dom_import_simplexml($match)->getNodePath()] = $this->describeMatchPE($match, $equipes, $arbitres,
                                 (string)$suite['Titre'] . ' - ' . $this->teamRoundLabel((int)$tableau['Taille']));
                         }
                     }
@@ -469,20 +469,53 @@ trait EpreuveParserEquipeTrait
         return $result;
     }
 
+    private function bilanParcoursPE(int $id, array $matchs): array
+    {
+        $totaux = [];
+        $nbMatchsDetailles = 0;
+        foreach ($matchs as $match) {
+            if (!$match['assauts']) continue;
+            $nbMatchsDetailles++;
+            foreach ($match['equipes'] as $participant) {
+                if ($participant['ref'] !== $id) continue;
+                foreach ($participant['equipe']['membres'] as $membre) {
+                    $ref = $membre['id'];
+                    $totaux[$ref] ??= ['scoreCumule' => 0, 'touchesContre' => 0];
+                    foreach (['scoreCumule', 'touchesContre'] as $champ) {
+                        $total = $totaux[$ref][$champ];
+                        $score = $membre[$champ];
+                        $totaux[$ref][$champ] = $total !== null && $score !== null ? $total + $score : null;
+                    }
+                }
+                break;
+            }
+        }
+
+        foreach ($totaux as &$bilan) {
+            $pour = $bilan['scoreCumule'];
+            $contre = $bilan['touchesContre'];
+            $bilan['difference'] = $pour !== null && $contre !== null ? $pour - $contre : null;
+        }
+        unset($bilan);
+
+        return ['nbMatchsDetailles' => $nbMatchsDetailles, 'membres' => $totaux];
+    }
+
     private function parseParcoursPE(int $id): array
     {
         $equipe = $this->buildEquipesIndex()[$id] ?? null;
         if ($equipe === null) throw new InvalidArgumentException('Equipe introuvable.');
-        $matchs = array_values(array_filter($this->collectMatchsPE(), static function ($match) use ($id) {
+        $matchs = array_filter($this->collectMatchsPE(), static function ($match) use ($id) {
             return in_array($id, array_column($match['equipes'], 'ref'), true);
-        }));
+        });
         $index = $this->buildEquipesIndex();
         foreach ($index as &$team) { $team['prenom'] = ''; }
         unset($team);
-        return ['equipe' => $equipe, 'tireur' => $index[$id], 'matchs' => $matchs,
+        return ['equipe' => $equipe, 'tireur' => $index[$id], 'matchs' => array_values($matchs),
             'isTeam' => true,
-            'phases' => $this->extractParcoursPhases($id, $index, 'F', 'Equipe'),
-            'tableaux' => $this->extractParcoursTableaux($id, $index, 'F', 'Equipe')];
+            'bilanEquipe' => $this->bilanParcoursPE($id, $matchs),
+            'phases' => $this->extractParcoursPhases($id, $index, 'F', 'Equipe', $matchs),
+            'tableaux' => $this->extractParcoursTableaux($id, $index, 'F', 'Equipe', $matchs)];
     }
 
 }

@@ -63,6 +63,13 @@ $largeHtml = $r->render($p->doctype, 'Tableau', $large, ['epreuve' => 42]);
 check(substr_count($largeHtml, 'vue bracket-continuous') === 2, 'Premiers tours et reprise du tableau 16');
 check(!str_contains($largeHtml, '/4</h3>'), 'Aucun decoupage par quart');
 check(str_contains($largeHtml, '<h3>Tableau 16</h3>'), 'Tableau 16 reporte en bas');
+check(substr_count($largeHtml, 'href="#tableau-16"') === 1 && substr_count($largeHtml, 'id="tableau-16"') === 1, 'Raccourci unique vers le tableau de 16');
+check(strpos($largeHtml, 'href="#tableau-16"') < strpos($largeHtml, 'id="tableau-16"'), 'Raccourci avant le tableau');
+check(preg_match('~<li class="active competition-tableau-nav">(?:(?!</li>).)*href="#tableau-16"[^>]*><span aria-hidden="true">&#8595;</span> T16</a>~s', $largeHtml) === 1, 'Bouton T16 avec fleche a cote de Tableau');
+$direct16 = $large;
+$direct16['suites'][0]['taillePrincipale'] = 16;
+$direct16Html = $r->render($p->doctype, 'Tableau', $direct16, ['epreuve' => 42]);
+check(str_contains($direct16Html, 'href="#tableau-16"') && str_contains($direct16Html, 'id="tableau-16"'), 'Raccourci pour un tableau qui commence à 16');
 foreach ([2, 4, 8, 16] as $size) {
     $roundSuite = $large['suites'][0];
     $roundSuite['tableaux'][$size][1] = $roundSuite['tableaux'][2][1];
@@ -88,6 +95,7 @@ $sparse['suites'][0]['tableaux'] = [32 => [1 => $large['suites'][0]['tableaux'][
 $sparseHtml = $r->render($p->doctype, 'Tableau', $sparse, ['epreuve' => 42]);
 check(substr_count($sparseHtml, 'class="label') === 1, 'Une seule carte pour un seul match renseigne');
 check(!str_contains($sparseHtml, '<h3>Tableau 16</h3>'), 'Phase finale vide masquee');
+check(!str_contains($sparseHtml, 'href="#tableau-16"'), 'Aucun raccourci vers une phase finale vide');
 try { $p->parse('Parcours', ['tireur_id' => 999]); throw new RuntimeException('ID inconnu accepté'); }
 catch (InvalidArgumentException $e) {}
 check($p->parse('Parcours', ['tireur_id' => 3])['matchs'] === [], 'Équipe sans rencontre');

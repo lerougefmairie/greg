@@ -69,7 +69,24 @@ function placeLabel(int $place, string $sexe): string
             <div class="panel-body panel-body2">
               <?= h(trim((string)($tireur['prenom'] ?? '') . ' ' . (string)($tireur['nom'] ?? ''))) ?>
 <?php if (!$isTeam && trim((string)($tireur['club'] ?? '')) !== ''): ?><small>Club : <?= h(trim((string)$tireur['club'])) ?></small><?php endif; ?>
-<?php if ($isTeam): ?><br><small><?php foreach ($tireur['membres'] ?? [] as $member): ?><?= h(trim($member['prenom'] . ' ' . $member['nom'])) ?><br><?php endforeach; ?></small><?php endif; ?>
+              <?php if ($isTeam): ?>
+                <?php
+                  $bilanEquipe = $data['bilanEquipe'] ?? [];
+                  $nbMatchsDetailles = $bilanEquipe['nbMatchsDetailles'] ?? 0;
+                  $nbMatchs = count($data['matchs'] ?? []);
+                ?>
+                <br><small>
+                <?php foreach ($tireur['membres'] ?? [] as $member): ?>
+                  <?= h(trim($member['prenom'] . ' ' . $member['nom'])) ?><?php
+                    $bilanTireur = $bilanEquipe['membres'][$member['id']] ?? null;
+                    if ($bilanTireur !== null) require __DIR__ . '/../CompetitionEquipe/_bilan_tireur.php';
+                  ?><br>
+                <?php endforeach; ?>
+                <?php if ($nbMatchsDetailles > 0 && $nbMatchsDetailles < $nbMatchs): ?>
+                  Cumul sur <?= $nbMatchsDetailles ?> des <?= $nbMatchs ?> matchs (relais disponibles).
+                <?php endif; ?>
+                </small>
+              <?php endif; ?>
             </div>
           </div>
         </div>
@@ -104,8 +121,15 @@ function placeLabel(int $place, string $sexe): string
               <?php foreach (($data['phases'] ?? []) as $phase): ?>
               <section class="journey-stage">
               <h3 class="journey-stage-title">Poules . <?= h((string)($phase['tour'] ?? '1')) ?> Tour</h3>
-              <?php $statutPhase = (string)($phase['statut'] ?? ''); ?>
-              <?php if (in_array($statutPhase, $statutsAbsence, true)): ?>
+              <?php
+                $statutPhase = (string)($phase['statut'] ?? '');
+                $phaseAbsence = in_array($statutPhase, $statutsAbsence, true);
+                $matchesPhase = $phase['matches'] ?? [];
+                if ($phaseAbsence) {
+                    $matchesPhase = array_filter($matchesPhase, static fn($match) => !empty($match['detailEquipe']));
+                }
+              ?>
+              <?php if ($phaseAbsence): ?>
                 Au <?= h((string)($phase['tour'] ?? '1')) ?> tour,
                 <?= h($isTeam ? "l'\u{00E9}quipe" : pronounMin($sexe)) ?>
                 <?= h($messagesStatut[$statutPhase] ?? $statutPhase) ?>.
@@ -115,9 +139,11 @@ function placeLabel(int $place, string $sexe): string
                 <br>
                 <?= h($isTeam ? "L'\u{00E9}quipe" : pronounMaj($sexe)) ?> a mis <?= h((string)($phase['td'] ?? 0)) ?> touches. <?= h($isTeam ? "L'\u{00E9}quipe" : pronounMaj($sexe)) ?> a reçu <?= h((string)($phase['tr'] ?? 0)) ?> touches.
                 <br><br>
+                <?php endif; ?>
+                <?php if (!$phaseAbsence || $matchesPhase): ?>
                 Le détail de ses matches de poule est le suivant&nbsp;:
                 <ul>
-                  <?php foreach (($phase['matches'] ?? []) as $match): ?>
+                  <?php foreach ($matchesPhase as $match): ?>
                     <li>
                       <?= h($isTeam ? "l'\u{00E9}quipe" : pronounMin($sexe)) ?> a
                       <span style="color:<?= ($match['resultat_class'] === 'danger') ? 'red' : 'green' ?>">
@@ -130,9 +156,16 @@ function placeLabel(int $place, string $sexe): string
                         <?php endif; ?>
                       </span>
                       : <?= h($match['score_self']) ?> touches contre <?= h($match['score_opp']) ?>
+                      <?php if (!empty($match['detailEquipe'])): ?>
+                        <div class="team-match-detail">
+                          <?php $compositionMatch = $match['detailEquipe']; require __DIR__ . '/../CompetitionEquipe/_compositions.php'; ?>
+                        </div>
+                      <?php endif; ?>
                     </li>
                   <?php endforeach; ?>
                 </ul>
+                <?php endif; ?>
+                <?php if (!$phaseAbsence): ?>
                 A l'issue de ce tour, <?= h($isTeam ? "l'\u{00E9}quipe" : pronounMin($sexe)) ?> est&nbsp;<strong><?= h(placeLabel((int)($phase['rangFinal'] ?? 0), $sexe)) ?></strong>&nbsp;au classement intermédiaire.
                 <br>
                 <?php endif; ?>
@@ -157,6 +190,11 @@ function placeLabel(int $place, string $sexe): string
                       <?php endif; ?>
                     </span>
                     : <?= h($match['score_self']) ?> touches contre <?= h($match['score_opp']) ?>
+                    <?php if (!empty($match['detailEquipe'])): ?>
+                      <div class="team-match-detail">
+                        <?php $compositionMatch = $match['detailEquipe']; require __DIR__ . '/../CompetitionEquipe/_compositions.php'; ?>
+                      </div>
+                    <?php endif; ?>
                   <?php endif; ?>
                 <?php endforeach; ?>
                 </section>

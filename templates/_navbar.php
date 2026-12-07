@@ -30,14 +30,19 @@ $isSiteNavigation = !empty($siteNavigation);
           'Classement'  => 'Classement Final',
         ] as $mode => $label):
           if (isset($data['availableModes']) && empty($data['availableModes'][$mode])) continue;
+          $raccourciTableau16 = $mode === 'Tableau' && isset($suiteTableau16);
+          $classeOnglet = trim(($activeMode === $mode ? 'active ' : '') . ($raccourciTableau16 ? 'competition-tableau-nav' : ''));
         ?>
-          <li<?= $activeMode === $mode ? ' class="active"' : '' ?>>
+          <li<?= $classeOnglet !== '' ? ' class="' . $classeOnglet . '"' : '' ?>>
             <a href="index.php?<?= htmlspecialchars(http_build_query(isset($params['fichier']) ? ['fichier' => $params['fichier']] : ['epreuve' => $epreuve]), ENT_QUOTES, 'UTF-8') ?>&amp;mode=<?= $mode ?>">
               <?= $label ?>
               <?php if ($activeMode === $mode): ?>
                 <span class="sr-only">(current)</span>
               <?php endif; ?>
             </a>
+            <?php if ($raccourciTableau16): ?>
+              <a class="btn btn-default btn-xs competition-t16" href="#tableau-16" aria-label="Aller au tableau de 16"><span aria-hidden="true">&#8595;</span> T16</a>
+            <?php endif; ?>
           </li>
         <?php endforeach; ?>
         <?php endif; ?>

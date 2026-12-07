@@ -164,7 +164,7 @@ if (!function_exists('drapeau')) {
         <tr onclick="window.location='index.php?<?= htmlspecialchars(http_build_query(isset($params['fichier']) ? ['fichier' => $params['fichier']] : ['epreuve' => $epreuve]), ENT_QUOTES, 'UTF-8') ?>&amp;mode=Parcours&amp;id=<?= (int)$t['id'] ?>';"
 
 
-        style="cursor:pointer<?= $t['statut_libelle'] !== 'Présent' ? ';opacity:0.45;background-color:#f0f0f0' : '' ?>">
+        style="cursor:pointer<?= !in_array($t['statut_libelle'], ['Présent', 'Abandon'], true) ? ';opacity:0.45;background-color:#f0f0f0' : '' ?>">
 
 
           <td class="centre"><?= h((string)($t['ranking'] ?? '')) ?></td>

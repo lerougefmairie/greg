@@ -97,8 +97,8 @@
 .journey-stage { position:relative; padding:20px 0 22px 26px; border-left:2px solid #e2eaf3; margin-left:6px; }
 .journey-stage::before { content:''; position:absolute; left:-6px; top:28px; width:10px; height:10px; border-radius:50%; background:#779abd; box-shadow:0 0 0 5px white; }
 .journey-stage-title { margin:0 0 14px; font-size:16px; font-weight:600; font-variant:normal; text-align:left; color:#3d628b; }
-.journey-stage ul { padding:0; margin:14px 0; list-style:none; }
-.journey-stage li { padding:10px 14px; margin:6px 0; border-radius:8px; background:#f5f8fc; overflow-wrap:anywhere; }
+.journey-stage > ul { padding:0; margin:14px 0; list-style:none; }
+.journey-stage > ul > li { padding:10px 14px; margin:6px 0; border-radius:8px; background:#f5f8fc; overflow-wrap:anywhere; }
 .journey-empty { padding:24px 0; color:#718096; }
 @media(max-width:640px) { .journey-layout { padding:0 12px; margin-top:16px; } .journey-summary { grid-template-columns:1fr; gap:14px; } .journey-page .panel-body2 { font-size:22px; } .journey-ranking .panel-body2 { font-size:28px; } .journey-history .panel-body { padding:8px 16px 20px; } }
 /* Vues de competition : meme palette et meme rythme que Parcours. */
@@ -142,6 +142,9 @@
 :is(.competition-page,.journey-page) .navbar-default .navbar-nav > li > a { font:500 14px/20px Arial,Helvetica,sans-serif; font-variant:normal; color:#61738a; padding-top:18px; padding-bottom:18px; }
 :is(.competition-page,.journey-page) .navbar-default .navbar-nav > .active > a { background:#edf3fa; color:#3d628b; box-shadow:inset 0 -3px #779abd; }
 :is(.competition-page,.journey-page) .navbar-default .navbar-nav > li > a:hover { background:#f5f8fc; color:#3d628b; }
+.competition-page .navbar-default .navbar-nav > .competition-tableau-nav { display:flex; align-items:center; gap:4px; }
+.competition-page .navbar-default .navbar-nav > .competition-tableau-nav > .competition-t16 { padding:3px 8px; margin-right:8px; border:1px solid #d2deea; border-radius:4px; background:#fff; box-shadow:none; color:#3d628b; font-size:12px; }
+.competition-page .navbar-default .navbar-nav > .competition-tableau-nav > .competition-t16:hover { background:#edf3fa; }
 @media(max-width:640px) {
  .competition-layout { padding:0 12px; margin-top:16px; }
  .competition-heading h4 { font-size:20px; }

@@ -40,6 +40,37 @@ check($bob['scoreCumule'] === 12 && $bob['touchesContre'] === 20 && $bob['differ
 $completeHtml = renderTeamMatch($complete, ['epreuve' => 42], null, 2);
 check(str_contains($completeHtml, 'team-positive">+8') && str_contains($completeHtml, 'team-negative">-8'), 'Couleurs et signes');
 check($match['equipes'][1]['equipe']['membres'][0]['touchesContre'] === null, 'Total contre inconnu si relais incomplet');
+$journeyParser = new EpreuveParser($completeXml);
+$journey = $journeyParser->parse('Parcours', ['tireur_id' => 1]);
+check(!isset($journey['phases'][0]['matches'][0]['detailEquipe']), 'Aucun cumul en poule sans relais malgré un ID partagé');
+check($journey['tableaux'][0]['matches'][0]['detailEquipe']['equipes'][0]['equipe']['membres'][0]['scoreCumule'] === 20, 'Relais rattachés au bon match du tableau');
+$journeyHtml = (new Renderer())->render($journeyParser->doctype, 'Parcours', $journey, ['epreuve' => 42]);
+check(str_contains($journeyHtml, 'Alice DUPONT &mdash;') && str_contains($journeyHtml, '<strong>20</strong> pour'), 'Cumul visible à côté du nom en parcours');
+check(str_contains($journeyHtml, 'Bob MARTIN &mdash;') && str_contains($journeyHtml, 'team-negative">-8'), 'Bilan signé du tireur adverse dans le parcours');
+$poolXml = str_replace('<Equipe REF="2" Score="45" Statut="V"/></Match>',
+    '<Equipe REF="2" Score="45" Statut="V"/><Assaut ID="1"><Tireur REF="11" Score="0"/><Tireur REF="21" Score="5"/></Assaut></Match>', $completeXml);
+$withPool = (new EpreuveParser($poolXml))->parse('Parcours', ['tireur_id' => 1]);
+check($withPool['phases'][0]['matches'][0]['detailEquipe']['equipes'][0]['equipe']['membres'][0]['difference'] === -5, 'Cumul de poule calculé séparément de la finale');
+check($withPool['bilanEquipe']['nbMatchsDetailles'] === 2, 'Deux matchs détaillés dans le cumul de compétition');
+check($withPool['bilanEquipe']['membres'][11] === ['scoreCumule' => 20, 'touchesContre' => 17, 'difference' => 3], 'Somme poule et tableau');
+$adversaires = (new EpreuveParser($poolXml))->parse('Parcours', ['tireur_id' => 2]);
+check($adversaires['bilanEquipe']['membres'] === [21 => ['scoreCumule' => 17, 'touchesContre' => 20, 'difference' => -3]], 'Seuls les tireurs de l’équipe affichée sont cumulés');
+check($journey['bilanEquipe']['nbMatchsDetailles'] === 1 && str_contains($journeyHtml, 'Cumul sur 1 des 2 matchs'), 'Couverture du cumul signalée');
+$poolParser = new EpreuveParser($poolXml);
+$poolHtml = (new Renderer())->render($poolParser->doctype, 'Parcours', $withPool, ['epreuve' => 42]);
+$ficheEquipe = explode('<div class="journey-ranking">', $poolHtml, 2)[0];
+check(preg_match('/Alice DUPONT &mdash;\s*<strong>20<\/strong> pour,\s*<strong>17<\/strong> contre,\s*<strong class="team-difference team-positive">\+3<\/strong>/', $ficheEquipe) === 1, 'Total de compétition rendu dans la fiche équipe');
+check(!str_contains($ficheEquipe, 'Cumul sur'), 'Aucun avertissement lorsque tous les matchs sont détaillés');
+$incomplet = (new EpreuveParser($relayXml))->parse('Parcours', ['tireur_id' => 1]);
+check($incomplet['bilanEquipe']['membres'][11] === ['scoreCumule' => null, 'touchesContre' => 12, 'difference' => null], 'Score incomplet conservé dans le cumul');
+$sansDetail = (new EpreuveParser($xml))->parse('Parcours', ['tireur_id' => 1]);
+check($sansDetail['bilanEquipe']['membres'] === [], 'Aucun bilan affiché sans relais');
+$withdrawnPool = str_replace('<TourDePoules ID="1"><Equipe REF="1" RangFinal="1"/>',
+    '<TourDePoules ID="1"><Equipe REF="1" RangFinal="1" Statut="A"/>', $poolXml);
+$withdrawnParser = new EpreuveParser($withdrawnPool);
+$withdrawnHtml = (new Renderer())->render($withdrawnParser->doctype, 'Parcours',
+    $withdrawnParser->parse('Parcours', ['tireur_id' => 1]), ['epreuve' => 42]);
+check(str_contains($withdrawnHtml, '<strong>0</strong> pour') && str_contains($withdrawnHtml, 'team-negative">-5'), 'Les relais joués restent visibles après abandon');
 $match['arbitre'] = '';
 $html = renderTeamMatch($match, ['epreuve' => 42], null, 2);
 check(!str_contains($html, 'Arbitre'), 'Arbitre vide masque partout dans la fiche');

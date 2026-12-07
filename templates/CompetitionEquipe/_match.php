@@ -38,17 +38,7 @@ if ($solo) {
       <?php if (trim($match['arbitre']) !== ''): ?><dt>Arbitre</dt><dd><?= teamEscape($match['arbitre']) ?></dd><?php endif; ?>
     </dl>
     <?php require __DIR__ . '/_relays.php'; ?>
-    <?php foreach ($match['equipes'] as $participant): $team = $participant['equipe']; ?>
-      <h4><a href="<?= teamUrl($params, (int)$participant['ref']) ?>"><?= teamEscape($team['nom']) ?> — Parcours de l’équipe</a></h4>
-      <ul><?php foreach ($team['membres'] as $member): $difference = $member['difference'] ?? null; ?>
-        <li><?= teamEscape(trim($member['prenom'] . ' ' . $member['nom'])) ?><?php if (!empty($match['assauts'])): ?> &mdash;
-          <strong><?= $member['scoreCumule'] ?? '&#8212;' ?></strong> pour,
-          <strong><?= $member['touchesContre'] ?? '&#8212;' ?></strong> contre,
-          <strong class="team-difference <?= $difference > 0 ? 'team-positive' : ($difference < 0 ? 'team-negative' : '') ?>"><?= $difference === null ? '&#8212;' : ($difference > 0 ? '+' . $difference : $difference) ?></strong>
-        <?php endif; ?></li>
-      <?php endforeach; ?></ul>
-      <?php if (!$team['membres']): ?><p>Composition non renseignée.</p><?php endif; ?>
-    <?php endforeach; ?>
+    <?php $compositionMatch = $match; require __DIR__ . '/_compositions.php'; ?>
   </div>
 </template>
 </div>
