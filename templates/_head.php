@@ -30,7 +30,7 @@
 
 
 
-  <link rel="stylesheet" href="css/competition.css?v=20261207-t16"/>
+  <link rel="stylesheet" href="css/competition.css?v=20261207-t16-titre"/>
   <script src="js/team-match.js?v=20261116x" defer></script>
 </head>
 

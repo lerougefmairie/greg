@@ -111,6 +111,8 @@
 .competition-heading h5 { margin:8px 0 24px; font-size:14px; color:#718096; line-height:1.7; }
 .competition-view-title { display:flex; justify-content:space-between; align-items:center; gap:16px; border-top:1px solid #dfe7f0; padding-top:24px; }
 .competition-view-title h1 { margin:0; color:#243449; font-size:24px; font-weight:600; text-align:left; }
+.competition-view-title .competition-t16 { margin-right:auto; flex-shrink:0; padding:4px 10px; border-color:#d2deea; background:#fff; color:#3d628b; }
+.competition-view-title .competition-t16:hover { background:#edf3fa; }
 .competition-format { display:inline-block; flex-shrink:0; border:1px solid #d7e3f0; border-radius:24px; background:#eaf1f9; padding:6px 14px; color:#527496; font-size:12px; }
 .competition-layout > div > h5,.competition-layout .cbb > h5 { text-align:left; color:#3d628b; font-size:17px; font-weight:600; margin:24px 0 14px; }
 .competition-layout .table-responsive { border:1px solid #dde5ee; border-radius:14px; background:#fff; box-shadow:0 4px 18px #24344906; margin-bottom:24px; padding:12px; overflow-x:auto; }
@@ -142,9 +144,6 @@
 :is(.competition-page,.journey-page) .navbar-default .navbar-nav > li > a { font:500 14px/20px Arial,Helvetica,sans-serif; font-variant:normal; color:#61738a; padding-top:18px; padding-bottom:18px; }
 :is(.competition-page,.journey-page) .navbar-default .navbar-nav > .active > a { background:#edf3fa; color:#3d628b; box-shadow:inset 0 -3px #779abd; }
 :is(.competition-page,.journey-page) .navbar-default .navbar-nav > li > a:hover { background:#f5f8fc; color:#3d628b; }
-.competition-page .navbar-default .navbar-nav > .competition-tableau-nav { display:flex; align-items:center; gap:4px; }
-.competition-page .navbar-default .navbar-nav > .competition-tableau-nav > .competition-t16 { padding:3px 8px; margin-right:8px; border:1px solid #d2deea; border-radius:4px; background:#fff; box-shadow:none; color:#3d628b; font-size:12px; }
-.competition-page .navbar-default .navbar-nav > .competition-tableau-nav > .competition-t16:hover { background:#edf3fa; }
 @media(max-width:640px) {
  .competition-layout { padding:0 12px; margin-top:16px; }
  .competition-heading h4 { font-size:20px; }
