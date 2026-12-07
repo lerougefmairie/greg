@@ -1,0 +1,61 @@
+.accordeon ul {
+margin:0;
+list-style:none;
+width : 200px;
+}
+
+.accordeon ul li {
+display:block;
+overflow:hidden;
+margin:0;
+padding: 0px
+list-style:none;
+width : 200px;
+height:20px;
+background-color: #EBEFFC	;
+transition:  height 0.3s ease-in-out;
+-moz-transition:  height 0.3s ease-in-out;
+-webkit-transition:  height 0.3s ease-in-out;
+-o-transition:  height 0.3s ease-in-out;
+}
+.accordeon ul li .titre::after {
+  content:"∇";
+}
+.accordeon ul li .titre {
+
+display:block;
+margin:0;
+height:19px;
+border-top:   #388036  1px solid;
+font-family: Verdana, Arial, Helvetica, sans-serif;
+color:#000;
+}
+
+.accordeon ul li:nth-child(2n) .titre {
+background: #EBEFFC;
+}	
+.accordeon ul li:nth-child(2n+1) .titre {
+background: #FFFFFF;
+}	
+.accordeon ul li div {
+margin:0;
+overflow:hidden;
+
+//background: #ee93a1 ;
+}
+
+.accordeon  ul li:hover {
+height:auto;
+}
+
+.accordeon ul li .titre:hover {
+cursor:pointer;
+}
+.accordeon ul li a{
+padding: 0px;
+}
+.accordeon ul li div ul a{
+padding-left: 10px;
+margin:0;
+//padding: 0px;
+}

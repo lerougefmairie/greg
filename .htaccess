@@ -1,0 +1,127 @@
+# Migration des anciennes URL BD et HTML
+RewriteEngine On
+RewriteRule ^BD/admin\.html$ administration.php [R=302,L,NE]
+RewriteRule ^admin\.html$ administration.php [R=302,L,NE]
+RewriteRule ^BD/adversaires\.html$ adversaires.php [R=302,L,NE]
+RewriteRule ^adversaires\.html$ adversaires.php [R=302,L,NE]
+RewriteRule ^BD/arbitre\.html$ arbitre.php [R=302,L,NE]
+RewriteRule ^arbitre\.html$ arbitre.php [R=302,L,NE]
+RewriteRule ^BD/ChercheArbitre\.html$ ChercheArbitre.php [R=302,L,NE]
+RewriteRule ^ChercheArbitre\.html$ ChercheArbitre.php [R=302,L,NE]
+RewriteRule ^BD/ChercheEpreuve\.html$ ChercheEpreuve.php [R=302,L,NE]
+RewriteRule ^ChercheEpreuve\.html$ ChercheEpreuve.php [R=302,L,NE]
+RewriteRule ^BD/ChercheTireur\.html$ ChercheTireur.php [R=302,L,NE]
+RewriteRule ^ChercheTireur\.html$ ChercheTireur.php [R=302,L,NE]
+RewriteRule ^BD/competitions\.html$ competitions.php [R=302,L,NE]
+RewriteRule ^competitions\.html$ competitions.php [R=302,L,NE]
+RewriteRule ^BD/dernier\.html$ dernier.php [R=302,L,NE]
+RewriteRule ^dernier\.html$ dernier.php [R=302,L,NE]
+RewriteRule ^BD/derniers\.html$ derniers.php [R=302,L,NE]
+RewriteRule ^derniers\.html$ derniers.php [R=302,L,NE]
+RewriteRule ^BD/index\.html$ accueil.php [R=302,L,NE]
+RewriteRule ^index\.html$ accueil.php [R=302,L,NE]
+RewriteRule ^BD/lectureUnParUn\.html$ lectureUnParUn.php [R=302,L,NE]
+RewriteRule ^lectureUnParUn\.html$ lectureUnParUn.php [R=302,L,NE]
+RewriteRule ^BD/listematchs\.html$ listematchs.php [R=302,L,NE]
+RewriteRule ^listematchs\.html$ listematchs.php [R=302,L,NE]
+RewriteRule ^BD/login\.html$ login.php [R=302,L,NE]
+RewriteRule ^login\.html$ login.php [R=302,L,NE]
+RewriteRule ^BD/sportif\.html$ sportif.php [R=302,L,NE]
+RewriteRule ^sportif\.html$ sportif.php [R=302,L,NE]
+RewriteRule ^BD/stats\.html$ stats.php [R=302,L,NE]
+RewriteRule ^stats\.html$ stats.php [R=302,L,NE]
+RewriteRule ^BD/statsarbitre\.html$ statsarbitre.php [R=302,L,NE]
+RewriteRule ^statsarbitre\.html$ statsarbitre.php [R=302,L,NE]
+RewriteRule ^BD/statsGoogle\.html$ statsGoogle.php [R=302,L,NE]
+RewriteRule ^statsGoogle\.html$ statsGoogle.php [R=302,L,NE]
+RewriteRule ^BD/statsPlotly\.html$ statsPlotly.php [R=302,L,NE]
+RewriteRule ^statsPlotly\.html$ statsPlotly.php [R=302,L,NE]
+RewriteRule ^BD/version\.html$ version.php [R=302,L,NE]
+RewriteRule ^version\.html$ version.php [R=302,L,NE]
+RewriteRule ^BD/admin/MAJ\.html$ MAJ.php [R=302,L,NE]
+RewriteRule ^admin/MAJ\.html$ MAJ.php [R=302,L,NE]
+RewriteRule ^BD/admin/modifierEpreuve\.html$ modifierEpreuve.php [R=302,L,NE]
+RewriteRule ^admin/modifierEpreuve\.html$ modifierEpreuve.php [R=302,L,NE]
+RewriteRule ^BD/(?:afficher|afficher_test)\.php$ index.php [R=302,L,NE]
+RewriteRule ^BD/dossier\.php$ dossier.php [R=302,L,NE]
+RewriteRule ^BD/services/(.*)$ services/$1 [R=307,L,NE]
+RewriteRule ^BD/(.*\.php)$ $1 [R=302,L,NE]
+RewriteRule ^BD/?$ accueil.php [R=302,L,NE]
+
+#RewriteEngine On
+#RewriteCond %{REQUEST_URI} !^/maintenance.html$
+#RewriteCond %{REMOTE_ADDR} !^10\.3\..*$
+#RewriteRule .* /maintenance.html
+
+Order allow,deny
+allow from all
+deny from 207.46.13.80
+deny from 192.54.144.226
+deny from 195.220.18.106
+#php_flag register_globals off ### INFOMANIAK auto move in .user.ini
+#php_flag "allow_url_fopen" "On" ### INFOMANIAK auto move in .user.ini
+#php_flag "allow_url_include" "On" ### INFOMANIAK auto move in .user.ini
+#php_flag "register_argc_argv" "On" ### INFOMANIAK auto move in .user.ini
+
+################################## Errors ######################################
+#ErrorDocument 301 /error/301-moved_permanently.html
+#ErrorDocument 302 /error/302-moved_temporarily.html
+#ErrorDocument 303 /error/303-see_other.html
+#ErrorDocument 400 /error/400-bad_request.html
+ErrorDocument 401 /error/401-authorization_required.html
+#ErrorDocument 402 /error/402-payment_required.html
+ErrorDocument 403 /error/403-forbidden.html
+ErrorDocument 404 /error/404-not_found.html
+#ErrorDocument 405 /error/405-method_not_allowed.html
+#ErrorDocument 406 /error/406-not_acceptable.html
+#ErrorDocument 407 /error/407-proxy_authentication_required.html
+ErrorDocument 408 /error/408-request_timed_out.html
+#ErrorDocument 409 /error/409-conflicting_request.html
+#ErrorDocument 410 /error/410-gone.html
+#ErrorDocument 411 /error/411-content_length_required.html
+#ErrorDocument 412 /error/412-precondition_failed.html
+#ErrorDocument 413 /error/413-request_entity_too_long.html
+#ErrorDocument 414 /error/414-request_uri_too_long.html
+#ErrorDocument 415 /error/415-unsupported_media_type.html
+ErrorDocument 500 /error/500-internal_server_error.html
+#ErrorDocument 501 /error/501-not_implemented.html
+#ErrorDocument 502 /error/502-bad_gateway.html
+ErrorDocument 503 /error/503-service_unavailable.html
+#ErrorDocument 504 /error/504-gateway_timeout.html
+#ErrorDocument 505 /error/505-http_version_not_supported.html
+################################################################################
+
+######################### Howto map /~user to /user ############################
+RewriteEngine On
+RewriteCond %{REQUEST_URI} ^/([^/]+)$
+RewriteCond %{DOCUMENT_ROOT}/%1 !-d
+RewriteCond /home/sites/%{SERVER_NAME}/users/%1 -d
+RewriteRule ^([^/]+)$ http://%{SERVER_NAME}/$1/ [R,L]
+RewriteCond %{REQUEST_URI} ^/([^/]+)/
+RewriteCond %{DOCUMENT_ROOT}/%1 !-d
+RewriteCond /home/sites/%{SERVER_NAME}/users/%1 -d
+RewriteRule ^([^/]+)(.+)$ http://%{SERVER_NAME}/~$1/$2
+################################################################################
+
+###################### Howto map /users/user to /users/user ####################
+RewriteEngine On
+RewriteCond %{REQUEST_URI} ^/users/([^/]+)$
+RewriteCond %{DOCUMENT_ROOT}/%1 !-d
+RewriteCond /home/sites/%{SERVER_NAME}/users/%1 -d
+RewriteRule ^users/([^/]+)$ http://%{SERVER_NAME}/users/$1/ [R,L]
+RewriteCond %{REQUEST_URI} ^/users/([^/]+)/
+RewriteCond %{DOCUMENT_ROOT}/%1 !-d
+RewriteCond /home/sites/%{SERVER_NAME}/users/%1 -d
+RewriteRule ^users/([^/]+)(.+)$ http://%{SERVER_NAME}/~$1/$2
+################################################################################
+order allow,deny
+
+allow from 188.165
+order allow,deny
+allow from all
+
+
+deny from 195.101.94.209
+<FilesMatch "^(config(?:\.example)?|Connection|EpreuveRepository|EpreuveParser|EpreuveParserEquipe|CompetitionSource|Renderer)\.php$">
+    Require all denied
+</FilesMatch>

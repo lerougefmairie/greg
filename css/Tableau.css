@@ -1,0 +1,205 @@
+.cbb table
+	{
+	/*font: 11 Courier New, monospace; 
+	border: 0px none #33605A;
+	background:#91A398;*/
+  font-size: 15px;
+	}
+	
+body
+  {
+	background:#E4DAB8;
+    font-family: Verdana, sans-serif;
+	}
+h1
+{
+  color:#6E524B;
+}
+h2
+{
+  margin-top:-1em;
+  margin-bottom:2em;
+}	
+
+td
+  {
+  }
+
+td.bracket
+  {
+    height: 20px;
+	border-right: solid 1px #000000;
+	/*border-top: solid 2px #91A398;*/
+  }
+
+td.h
+  {
+   border-right: solid 2px #33605A;
+   border-top: solid 2px #33605A;
+   border-left: solid 2px #33605A;
+}
+
+td.b
+  {
+   border-right: solid 2px #33605A;
+   border-left: solid 2px #33605A;
+   border-bottom: solid 2px #33605A;
+   }
+
+td.hd
+  {
+   border-right: solid 1px #000000;
+   border-top: solid 1px #000000;
+   text-align: center
+}
+
+td.hg
+  {
+   border-left: solid 1px #000000;
+   border-top: solid 1px #000000;
+   height: 20px;
+   }
+
+td.bg
+  {
+   border-bottom: solid 1px #000000;
+   border-left: solid 1px #000000;
+   height: 20px;
+   }
+
+td.bd
+  {
+   border-right: solid 1px #000000;
+   border-bottom: solid 1px #000000;
+   text-align: center
+   }
+td.nonvisibleh
+  {
+    height: 20px;
+    /*border-top: solid 2px #91A398;*/
+  }
+td.nonvisibleb
+  {
+    height: 20px;
+    /*border-bottom: solid 2px #91A398;*/
+  }
+  
+tr.exempt
+  {
+   color : #E9E0D1;
+  }
+.vainqueur td
+  {
+   font-size : large;
+   margin-left : 25px;
+   padding-left : 25px;
+   text-decoration: blink;
+  }
+
+tr.etireur1
+  {
+   background-color : #E9E0D1;
+  }
+
+ tr.etireur2
+  {
+   background-color : #E9F0E1;
+  }
+
+tr.etireur1:hover
+  {
+    background-color : #FF0000;
+	color : #FFFFFF; 
+	cursor:hand;
+  }
+
+ tr.etireur2:hover
+  {
+    background-color : #FF0000;
+	color : #FFFFFF; 
+	cursor:hand;
+  }
+  
+td.bloc
+  {
+    background-color : #E9E0D1;
+  }
+    
+.clearfix:after {
+    content: "."; 
+    display: block; 
+    height: 0; 
+    clear: both; 
+    visibility: hidden;
+}
+
+.clearfix {display: inline-table;}
+
+/* Hides from IE-mac \*/
+* html .clearfix {height: 1%;}
+.clearfix {display: block;}
+/* End hide from IE-mac */
+
+.cbb {
+	padding:0 2em 0 2em;
+	margin:1.5em 1.5em 1.5em 1.5em;
+	min-width:620px;
+	/*background:#91A398;
+	border:1px solid #91A398;*/
+	-moz-border-radius : 20px;
+	width:100%;
+	}
+
+.Tab .tireur1:nth-child(-n+32) , .Tab .tireur2:nth-child(-n+32) {
+    background-color: #EEE;
+}
+.Tab .tireur1:nth-child(n+33):nth-child(-n+64),  .Tab .tireur2:nth-child(n+33):nth-child(-n+64) {
+    background-color: #E9E0D1;	
+}
+.Tab .tireur1:nth-child(n+65):nth-child(-n+96),  .Tab .tireur2:nth-child(n+65):nth-child(-n+96) {
+    background-color: #EEE;	
+}
+.Tab .tireur1:nth-child(n+97):nth-child(-n+128),  .Tab .tireur2:nth-child(n+97):nth-child(-n+128) {
+    background-color: #E9E0D1;	
+}
+.Tab .tireur1:nth-child(n+129):nth-child(-n+160),  .Tab .tireur2:nth-child(n+129):nth-child(-n+160) {
+    background-color: #EEE;	
+        width: 20px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.Tab .tireur1:nth-child(n+161):nth-child(-n+192),  .Tab .tireur2:nth-child(n+161):nth-child(-n+192) {
+    background-color: #E9E0D1;	
+}
+.Tab .tireur1:nth-child(n+193):nth-child(-n+224),  .Tab .tireur2:nth-child(n+193):nth-child(-n+224) {
+    background-color: #EEE;	
+}
+.Tab .tireur1:nth-child(n+225):nth-child(-n+256),  .Tab .tireur2:nth-child(n+225):nth-child(-n+256) {
+    background-color: #E9E0D1;	
+}
+.Tab .tireur1:nth-child(n+257):nth-child(-n+288),  .Tab .tireur2:nth-child(n+257):nth-child(-n+288) {
+    background-color: #EEE;	
+}
+.Tab .tireur1:nth-child(n+289):nth-child(-n+320),  .Tab .tireur2:nth-child(n+289):nth-child(-n+320) {
+    background-color: #E9E0D1;	
+}
+.Tab .tireur1:nth-child(n+321):nth-child(-n+352),  .Tab .tireur2:nth-child(n+321):nth-child(-n+352) {
+    background-color: #EEE;	
+}
+.Tab .tireur1:nth-child(n+353):nth-child(-n+384),  .Tab .tireur2:nth-child(n+353):nth-child(-n+384) {
+    background-color: #E9E0D1;	
+}
+.Tab .tireur1:nth-child(n+385):nth-child(-n+416),  .Tab .tireur2:nth-child(n+385):nth-child(-n+416) {
+    background-color: #EEE;	
+}
+.Tab .tireur1:nth-child(n+417):nth-child(-n+448),  .Tab .tireur2:nth-child(n+417):nth-child(-n+448) {
+    background-color: #E9E0D1;	
+}
+.Tab .tireur1:nth-child(n+449):nth-child(-n+480),  .Tab .tireur2:nth-child(n+449):nth-child(-n+480) {
+    background-color: #EEE;	
+}
+.Tab .tireur1:nth-child(n+481):nth-child(-n+512),  .Tab .tireur2:nth-child(n+481):nth-child(-n+512) {
+    background-color: #E9E0D1;	
+}
+

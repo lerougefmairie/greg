@@ -1,0 +1,162 @@
+/* CSS Document */
+/***********************************************
+* Forms With Style -  Design Melt Down (www.designmeltdown.com)
+* This notice MUST stay intact for legal use
+* Visit Design Melt Down at http://www.designmeltdown.com/ 
+***********************************************/
+body{
+	}
+
+h1 {
+	font-family:Verdana, Arial, Helvetica, sans-serif;
+	font-size:16px;
+    border-width:2px;
+	border-style:solid;
+	border-color:#6E524B;
+	background-color:#6E524B;
+	color:#fff9e7;
+	font-weight:bold;
+	text-align:center;
+	display:block;
+	width:380px;
+	margin:20px 0px 20px 0px;
+	padding: 0px 10px 0px 10px;
+}
+form fieldset{
+	/* background-color:#FCF8E3;
+	text-align: center;	
+	border-width:2px;
+	border-style:solid;
+	border-color:#6E524B;	*/
+	font-family:Verdana, Arial, Helvetica, sans-serif;
+	font-size:12px;		
+	margin:20px 0px 20px 0px;
+	/*width:380px;*/
+	position:relative;
+	display:block;
+	/*padding: 0px 10px 10px 10px;*/
+}
+
+.assistant{
+	background-color:#FCF8E3;
+/*	border-width:2px;
+	border-style:solid;
+	border-color:#6E524B;*/	
+	font-family:Verdana, Arial, Helvetica, sans-serif;
+	font-size:12px;
+	font-weight:bold;
+	text-align:center;	
+	margin:20px 0px 20px 0px;
+	width:100%;
+	position:relative;
+	display:block;
+	padding: 10px 10px 10px 10px;
+}
+
+.Categorie_off{
+	display:none;
+}
+
+select{
+	width:130px;
+}
+
+select.liste{
+    background-color:#fff9e7;
+	width:310px;
+	margin-left:69px;
+	border:0px;
+	font-family: monospace;
+}
+
+input{
+	width:260px;
+} 
+
+form fieldset legend{	
+	background-color:#6E524B;	
+	border-width:1px;
+	border-style:solid;
+	border-color:#6E524B;	
+	color:#ffcc99;
+	font-weight:bold;
+	font-variant:small-caps;
+	font-size:110%;		
+	padding:2px 5px;
+	/*margin:0px 0px 10px 0px;*/
+	position:relative;
+	/*top: -12px;*/
+	
+}
+	 
+form fieldset legend img{
+	padding:0px 5px 0px 5px;	
+}
+
+label{
+	font-size:80%;
+	
+	display:block;
+	float:left;
+	width:100px;
+	text-align:right;
+	margin:6px 5px 0px 0px;
+}
+
+a.button{
+	background-color:#fff9e7;
+	
+	border-width:1px;
+	border-style:solid;
+	border-color:#6E524B;
+	
+	font-weight:bold;
+	font-family:Verdana, Arial, Helvetica, sans-serif;
+	text-align:center;
+	padding:0px 5px 0px 5px;
+	cursor:pointer;
+
+}
+
+a:hover.button{
+	background-color:#fff9e7;
+	
+	border-width:1px;
+	border-style:solid;
+	border-color:#FF5b47;
+	
+	font-weight:bold;
+	font-family:Verdana, Arial, Helvetica, sans-serif;
+	text-align:center;
+	padding:0px 5px 0px 5px;
+	cursor:pointer;
+}
+
+.button2{
+	background-color:#fff9e7;
+	width:16px;
+	border-width:1px;
+	border-style:solid;
+	border-color:#6E524B;
+	
+	font-weight:bold;
+	font-family:Verdana, Arial, Helvetica, sans-serif;
+
+}
+
+ul#split,ul#split li{margin:0;padding:0;list-style:none}
+ul#split li{float:left;margin:0 10px 10px 0}
+ul#split h3{font: normal 120%/1.3 Verdana,sans-serif;
+    text-transform:uppercase;margin:0px;padding: 5px 0 0;text-align:center;color: #000}
+ul#split p{margin:0;padding:5px 8px 15px}
+ul#split div{background: #FFC}
+
+li#one h3{background: #C8C866}
+li#one a img{text-decoration: none; border:none;}
+li#one div{width:150px; border:2px solid #C8C866}
+
+li#two h3{background: #FFBD00}
+li#two div{width:420px; border:2px solid #FFBD00}
+
+li#three h3{background: #E3A1C4}
+li#three div{width:150px; border:2px solid #E3A1C4}

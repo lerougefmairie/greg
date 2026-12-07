@@ -1,0 +1,62 @@
+/* CSS Document */
+/***********************************************
+* Forms With Style -  Design Melt Down (www.designmeltdown.com)
+* This notice MUST stay intact for legal use
+* Visit Design Melt Down at http://www.designmeltdown.com/ 
+***********************************************/
+body{
+	background: white;
+	font-family:"Times New Roman", Times, serif; 
+	font-size:11pt;
+	background-image: url("http://www.escrime-info.com/~resultxml/Greg/images/filigrane.png");
+	background-repeat: repeat-y;
+}
+
+@page{
+	@top-left {
+	content:"Greg, pour escrime-info.com";
+	color: red;
+    }
+    @bottom-right { 
+        content: counter(page);
+	font-style: italic;
+    }
+}
+
+@page horiz { 
+    size: A3 landscape;
+	prince-shrink-to-fit: auto;
+}
+
+@page vert { 
+    size: A4 portrait;
+	prince-shrink-to-fit: auto;
+}
+
+div.portrait{
+page:vert;
+}
+
+div.landscape{
+page-break-before: always;
+page:horiz;
+}
+
+h1 {
+	font-size:20pt;
+	text-align:center;
+}
+
+h2 {
+	font-size:16pt;
+	text-align:center;
+}
+
+table{
+margin-bottom:15px;
+}
+
+td.bloc
+  {
+    background-color : #000000;
+  }

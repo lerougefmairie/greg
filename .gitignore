@@ -1,0 +1,12 @@
+/config.php
+/.env
+/.env.*
+/.vscode/
+/vendor/
+/temp/*
+!/temp/.htaccess
+/xml/*
+!/xml/.gitkeep
+*.log
+Thumbs.db
+/services/service.php.old*

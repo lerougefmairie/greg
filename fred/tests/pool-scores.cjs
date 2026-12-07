@@ -1,0 +1,15 @@
+'use strict';
+const assert=require('node:assert/strict');const {token,pair,standings,advanceDelay}=require('../assets/pool-scores.js');
+assert.deepEqual(token('v',5),{score:5,winner:true,loser:false});
+assert.equal(pair('V','2',5).a,5);assert.equal(pair('2','w3',5).b,3);
+assert.equal(pair('W3','3',5).aWins,true);assert.equal(pair('V3','D3',5).state,'complete');assert.equal(pair('D3','V3',5).aWins,false);assert.equal(pair('V4','D3',5).state,'complete');
+for(const [a,b] of [['V','W3'],['V','V'],['W3','4'],['3','3'],['6','0'],['D5','3'],['-1','V'],['abc','V']])assert.equal(pair(a,b,5).state,'error',a+' / '+b);
+assert.equal(pair('','',5).state,'empty');assert.equal(pair('V','',5).state,'partial');assert.equal(pair('0','V',5).state,'complete');
+assert.equal(pair('W3','2',5).aWins,true);assert.equal(pair('W3','D2',5).state,'complete');
+const stats=standings(3,[{a:1,b:2,result:pair('V','2',5)},{a:1,b:3,result:pair('1','V',5)},{a:2,b:3,result:pair('W3','2',5)}]);
+assert.deepEqual(stats.map(s=>[s.wins,s.played,s.td,s.tr,s.index,s.ratio,s.place]),[[1,2,6,7,-1,0.5,2],[1,2,5,7,-2,0.5,3],[1,2,7,4,3,0.5,1]]);
+const tied=standings(3,[{a:1,b:2,result:pair('V','0',5)},{a:2,b:3,result:pair('V','0',5)},{a:3,b:1,result:pair('V','0',5)}]);assert.deepEqual(tied.map(s=>s.place),[1,1,1]);
+assert.deepEqual(standings(2,[{a:1,b:2,result:pair('V','W2',5)}]).map(s=>s.played),[0,0]);
+assert.deepEqual(standings(2,[]).map(s=>s.place),[null,null]);
+assert.equal(advanceDelay('W',5),null);assert.equal(advanceDelay('',5),null);assert.equal(advanceDelay('V',15),0);assert.equal(advanceDelay('1',15),800);assert.equal(advanceDelay('W1',15),800);assert.equal(advanceDelay('12',15),0);assert.equal(advanceDelay('3',5),0);
+console.log('OK Raccourcis, conflits, statistiques, places, égalités et saisie à plusieurs chiffres');

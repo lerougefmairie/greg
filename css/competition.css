@@ -1,0 +1,257 @@
+/* Tableaux et parcours par équipe */
+.team-competition { background:#f3f6fa; color:#243449; }
+.team-page { max-width:1500px; margin:24px auto; padding:0 24px 40px; }
+.team-page h1,.team-page h2,.team-page h3,.team-page h4 { font-variant:normal; text-align:left; color:#243449; }
+.team-page h2 { font-size:22px; margin:28px 0 18px; }
+.team-intro { color:#61738a; margin:20px 0 28px; }
+.team-suite { margin-bottom:32px; }
+.team-rounds { display:flex; gap:24px; overflow-x:auto; padding:4px 4px 20px; scroll-snap-type:x proximity; align-items:stretch; }
+.team-round { flex:0 0 300px; scroll-snap-align:start; min-width:0; }
+.team-round h3 { margin:0 0 16px; padding:14px 16px; border-top:3px solid #527caa; background:#e7edf5; border-radius:8px; font-size:17px; }
+.team-round:last-child h3 { border-top-color:#b28a3f; background:#f5efdf; }
+.team-round h3 small { display:block; margin-top:6px; color:#61738a; font-size:12px; }
+.team-round-matches { display:flex; flex-direction:column; justify-content:space-around; gap:18px; min-height:calc(100% - 90px); }
+.team-match { background:#fff; border:1px solid #d9e2ed; border-radius:10px; box-shadow:0 3px 12px #24344908; overflow:hidden; color:#243449; }
+.team-match summary { cursor:pointer; padding:12px 14px; list-style:none; }
+.team-match summary::-webkit-details-marker { display:none; }
+.team-match summary:hover { background:#f8fafd; }
+.team-match summary:focus-visible,.team-rounds:focus-visible { outline:3px solid #527caa; outline-offset:2px; }
+.team-match-id { display:block; font-size:11px; text-transform:uppercase; letter-spacing:.08em; color:#728198; margin-bottom:8px; }
+.team-opponent { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:2px 12px; padding:8px; border-radius:5px; }
+.team-opponent > span { overflow-wrap:anywhere; }
+.team-opponent strong { font-size:18px; font-variant-numeric:tabular-nums; }
+.team-opponent small { grid-column:1 / -1; color:#61738a; font-size:11px; }
+.team-winner { background:#edf6f2; color:#22654e; }
+.team-match-hint { display:block; color:#446c9b; border-top:1px solid #edf1f6; padding-top:9px; margin-top:8px; font-size:12px; }
+.team-match-hint::after { content:' +'; float:right; }
+.team-match[open] .team-match-hint::after { content:' −'; }
+.team-match-detail { padding:16px; border-top:1px solid #e4ebf3; font-size:13px; }
+.team-match-detail h4 { font-size:14px; line-height:1.6; }
+.team-match-detail dl { display:grid; grid-template-columns:75px 1fr; gap:6px; }
+.team-match-detail dd { margin:0; overflow-wrap:anywhere; }
+.team-match-detail ul,.team-profile ul { padding-left:20px; }
+.team-pending { display:block; color:#728198; padding:8px; }
+.team-profile { padding:24px; background:white; border:1px solid #d9e2ed; border-radius:12px; margin-top:24px; }
+.team-profile h1 { margin:8px 0 16px; font-size:28px; }
+.team-eyebrow { color:#527caa; text-transform:uppercase; letter-spacing:.08em; font-size:12px; }
+.team-journey { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:24px; align-items:start; }
+.team-journey h3 { font-size:16px; line-height:1.5; }
+.team-empty { padding:24px; background:white; border-radius:10px; color:#61738a; }
+/* Cartes du tableau individuel existant */
+.bracket-individual .root .label { background:#fff !important; border:1px solid #cedae7; border-left:3px solid #6686aa; border-radius:8px; box-shadow:0 2px 8px #2434490c; color:#243449; }
+.bracket-individual .vue { background:#f5f8fc !important; border-color:#dce4ee; box-shadow:none; }
+.bracket-individual .vue h3 { color:#446486; font-variant:normal; }
+.bracket-individual .entry:before,.bracket-individual .entry:after,.bracket-individual .branch:before { border-color:#aebed0; }
+@media(max-width:600px) { .team-page { padding:0 12px 24px; } .team-round { flex-basis:285px; } .team-journey { grid-template-columns:1fr; } }
+@media print { .team-rounds { overflow:visible; flex-wrap:wrap; } .team-match { break-inside:avoid; box-shadow:none; } }
+/* Une presentation commune aux arbres individuels et par equipes. */
+.bracket-individual .root .label { border-left:4px solid var(--match-accent, #555d68); }
+.bracket-individual .vue { background:#f5f8fc !important; }
+.team-match-trigger { cursor:pointer; }
+.team-match-trigger:focus-visible { outline:2px solid #527caa; outline-offset:-2px; }
+
+.team-match-trigger .intitule a { color:inherit; text-decoration:none; }
+
+.team-match-dialog { width:620px; max-width:calc(100vw - 24px); max-height:85vh; overflow:auto; border:1px solid #cedae7; border-radius:12px; padding:24px; color:#243449; box-shadow:0 20px 60px #15283a40; }
+.team-match-dialog::backdrop { background:#14263c80; }
+.team-match-dialog h2 { font-size:22px; margin:0 80px 22px 0; }
+.team-dialog-close { float:right; }
+.team-journey .team-match-trigger { background:#fff; border:1px solid #d9e2ed; border-left:4px solid #555d68; border-radius:8px; padding:8px; width:100%; height:auto; min-height:60px; }
+.team-pool-trigger { display:inline-block; min-width:30px; cursor:pointer; color:#345f8a; border-bottom:1px dotted #7895b5; }
+.team-pool-trigger:hover { background:#edf3fa; }
+/* Le detail des relais garde toutes ses colonnes, y compris sur mobile. */
+.team-match-dialog { width:900px; }
+.team-relays { font-size:13px; }
+.team-relays th { white-space:normal; }
+.team-relays td { vertical-align:middle !important; }
+
+/* Le cadre arrondi reste fixe et masque les coins de la zone defilante. */
+.team-match-dialog { padding:0; overflow:hidden; }
+.team-dialog-scroll { max-height:calc(85vh - 2px); overflow-y:auto; padding:24px; scrollbar-gutter:stable; }
+.team-match-dialog .team-relays { width:100%; max-width:100%; margin:0 0 20px; }
+.team-positive { color:#19803b; }
+.team-negative { color:#c32f36; }
+@media(max-width:600px) { .team-dialog-scroll { padding:16px; } }
+
+/* Fermeture hors de la zone defilante, toujours accessible. */
+.team-dialog-close { position:absolute; top:12px; right:18px; z-index:2; float:none; display:grid; place-items:center; width:38px; height:38px; padding:0; border:1px solid #dce4ee; border-radius:50%; background:#fff; color:#465b72; font:28px/1 Arial,sans-serif; cursor:pointer; box-shadow:0 2px 8px #24344912; }
+.team-dialog-close:hover { background:#edf3fa; color:#182d45; }
+.team-dialog-close:focus-visible { outline:3px solid #527caa; outline-offset:2px; }
+/* Parcours individuel et equipe : fiche, classement et etapes. */
+.journey-page { background:#f3f6fa; color:#243449; }
+.journey-layout { max-width:1120px; margin:28px auto 60px; padding:0 24px; }
+.journey-heading { padding:8px 0 24px; }
+.journey-heading h4 { font-size:23px; font-weight:600; color:#243449; }
+.journey-heading h5 { font-size:14px; color:#718096; line-height:1.7; }
+.journey-summary { display:grid; grid-template-columns:minmax(0,1fr) 230px; gap:24px; margin-bottom:24px; }
+.journey-page .panel { margin:0; border:1px solid #dde5ee; border-radius:14px; overflow:hidden; box-shadow:0 4px 18px #24344906; background:white; }
+.journey-page .panel-heading { background:transparent; border:0; padding:20px 24px 4px; color:#6a7d94; }
+.journey-page .panel-title { font-size:12px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; }
+.journey-page .panel-body2 { padding:12px 24px 24px; font-size:25px; font-weight:600; text-align:left; line-height:1.6; color:#243449; }
+.journey-page .panel-body2 small { display:block; margin-top:8px; font-size:14px; font-weight:400; color:#61738a; }
+.journey-ranking .panel { height:100%; background:#edf3fa; border-color:#d6e2f0; }
+.journey-ranking .panel-body2 { font-size:36px; color:#3d628b; }
+.journey-history .panel-heading { padding:24px; border-bottom:1px solid #edf1f5; }
+.journey-history .panel-heading h6 { margin:0; font-size:18px; font-weight:600; font-variant:normal; text-align:left; color:#243449; }
+.journey-history .panel-body { padding:8px 28px 24px; line-height:1.9; font-size:14px; }
+.journey-stage { position:relative; padding:20px 0 22px 26px; border-left:2px solid #e2eaf3; margin-left:6px; }
+.journey-stage::before { content:''; position:absolute; left:-6px; top:28px; width:10px; height:10px; border-radius:50%; background:#779abd; box-shadow:0 0 0 5px white; }
+.journey-stage-title { margin:0 0 14px; font-size:16px; font-weight:600; font-variant:normal; text-align:left; color:#3d628b; }
+.journey-stage ul { padding:0; margin:14px 0; list-style:none; }
+.journey-stage li { padding:10px 14px; margin:6px 0; border-radius:8px; background:#f5f8fc; overflow-wrap:anywhere; }
+.journey-empty { padding:24px 0; color:#718096; }
+@media(max-width:640px) { .journey-layout { padding:0 12px; margin-top:16px; } .journey-summary { grid-template-columns:1fr; gap:14px; } .journey-page .panel-body2 { font-size:22px; } .journey-ranking .panel-body2 { font-size:28px; } .journey-history .panel-body { padding:8px 16px 20px; } }
+/* Vues de competition : meme palette et meme rythme que Parcours. */
+.competition-page { background:#f3f6fa; color:#243449; }
+.competition-layout { max-width:1280px; margin:28px auto 60px; padding:0 24px; }
+.competition-tableau .competition-layout { max-width:1600px; }
+.competition-layout .cbb { width:auto; padding:0; margin:0 0 24px; }
+.competition-heading { padding:8px 0 24px; text-align:center; }
+.competition-heading h4 { margin:10px 0; font-size:23px; font-weight:600; color:#243449; line-height:1.4; }
+.competition-heading h5 { margin:8px 0 24px; font-size:14px; color:#718096; line-height:1.7; }
+.competition-view-title { display:flex; justify-content:space-between; align-items:center; gap:16px; border-top:1px solid #dfe7f0; padding-top:24px; }
+.competition-view-title h1 { margin:0; color:#243449; font-size:24px; font-weight:600; text-align:left; }
+.competition-format { display:inline-block; flex-shrink:0; border:1px solid #d7e3f0; border-radius:24px; background:#eaf1f9; padding:6px 14px; color:#527496; font-size:12px; }
+.competition-layout > div > h5,.competition-layout .cbb > h5 { text-align:left; color:#3d628b; font-size:17px; font-weight:600; margin:24px 0 14px; }
+.competition-layout .table-responsive { border:1px solid #dde5ee; border-radius:14px; background:#fff; box-shadow:0 4px 18px #24344906; margin-bottom:24px; padding:12px; overflow-x:auto; }
+.competition-layout .table-responsive > h5 { margin:8px 8px 20px; color:#3d628b; font-size:17px; font-weight:600; text-align:left; }
+.competition-layout table.table { width:100%; margin:0; border-collapse:separate; border-spacing:0; font:13px/1.6 Arial,Helvetica,sans-serif; color:#243449; }
+.competition-layout table.table tr { height:auto; border:0; }
+.competition-layout table.table th,.competition-layout table.table td { padding:11px 12px; border:0; border-bottom:1px solid #edf1f6; vertical-align:middle; }
+.competition-layout table.table tr.overheader th { background:#edf3fa !important; color:#496582 !important; border:0; border-bottom:1px solid #dae4ef; font-size:12px; font-weight:600; white-space:nowrap; }
+.competition-layout table.table tr.overheader th:first-child { border-radius:1px 0 0 0; }
+.competition-layout table.table tr.overheader th:last-child { border-radius:0 1px 0 0; }
+.competition-layout .table-striped > tbody > tr:nth-of-type(odd) { background:#f8fafd; }
+.competition-layout .table-hover > tbody > tr:not(.overheader):hover { background:#eaf2fb; color:#243449; }
+.competition-layout table.table tr:last-child td { border-bottom:0; }
+.competition-layout table.table tr:not(.overheader) > th { background:transparent; color:inherit; }
+.competition-layout table.table td.bloc { background:#697889; }
+.competition-layout table.table td.vide { background:#f6f8fb; padding:4px; border:0; }
+.competition-layout table.table td.centre14 { border-left:1px solid #e7edf5; font-variant-numeric:tabular-nums; }
+.competition-layout table.table td.centre15 { background:#edf5f1; color:#2e7056; border-left:1px solid #dce9e2; border-right:1px solid #dce9e2; }
+.competition-layout table.table tr.elimine { color:#b14f55; }
+.competition-layout table.table caption { padding:10px 12px 18px; margin:0; color:#61738a; text-align:left; font-size:13px; line-height:1.8; font-variant:normal; }
+.competition-layout table.table td img { max-width:24px; max-height:16px; object-fit:contain; }
+.competition-layout hr { border-color:#e1e8f0; margin:28px 0; }
+.competition-layout .table-responsive > br,.competition-layout .cbb > br { display:none; }
+.competition-layout .cbb > h4 { color:#3d628b; font-size:18px !important; margin:8px 8px 24px !important; font-weight:600 !important; }
+.competition-layout .vue { border-radius:12px; padding:20px 24px; }
+.competition-layout .vue h3 { color:#446486; font:600 15px/1.6 Arial,Helvetica,sans-serif; margin:0 0 20px; padding:0 0 12px; }
+/* Navigation harmonisee sur toutes ces vues, Parcours compris. */
+:is(.competition-page,.journey-page) .navbar-default { background:#fff; border:0; border-bottom:1px solid #dfe7f0; border-radius:0; box-shadow:0 2px 10px #24344904; }
+:is(.competition-page,.journey-page) .navbar-default .navbar-nav > li > a { font:500 14px/20px Arial,Helvetica,sans-serif; font-variant:normal; color:#61738a; padding-top:18px; padding-bottom:18px; }
+:is(.competition-page,.journey-page) .navbar-default .navbar-nav > .active > a { background:#edf3fa; color:#3d628b; box-shadow:inset 0 -3px #779abd; }
+:is(.competition-page,.journey-page) .navbar-default .navbar-nav > li > a:hover { background:#f5f8fc; color:#3d628b; }
+@media(max-width:640px) {
+ .competition-layout { padding:0 12px; margin-top:16px; }
+ .competition-heading h4 { font-size:20px; }
+ .competition-view-title h1 { font-size:21px; }
+ .competition-layout .table-responsive { padding:8px; border-radius:12px; }
+ .competition-layout table.table th,.competition-layout table.table td { padding:9px 10px; }
+ .competition-layout .vue { padding:16px; }
+}
+@media print { .competition-page { background:white; } .competition-layout { max-width:none; padding:0; } .competition-layout .table-responsive { box-shadow:none; } }
+
+/* Titres, podiums et suppression des contours des anciennes listes. */
+.competition-view-title h1 { font-family:Arial,Helvetica,sans-serif; font-variant:normal; letter-spacing:normal; }
+.competition-layout table.table { border:0; outline:0; box-shadow:none; }
+.competition-layout table.table thead,.competition-layout table.table tbody { border:0; outline:0; }
+.competition-layout table.table tr.podium-gold > td { background:#fbf0cc; border-bottom-color:#ebdca9; }
+.competition-layout table.table tr.podium-silver > td { background:#edf0f4; border-bottom-color:#d8dee6; }
+.competition-layout table.table tr.podium-bronze > td { background:#f3e3d5; border-bottom-color:#e4ccba; }
+.competition-layout table.table tr.podium-gold:hover > td { background:#f5e5b1; }
+.competition-layout table.table tr.podium-silver:hover > td { background:#e1e6ed; }
+.competition-layout table.table tr.podium-bronze:hover > td { background:#ebd4c1; }
+.competition-layout table.table tr.podium-gold > td:first-child { color:#886514; font-weight:700; }
+.competition-layout table.table tr.podium-silver > td:first-child { color:#586574; font-weight:700; }
+.competition-layout table.table tr.podium-bronze > td:first-child { color:#8c5637; font-weight:700; }
+
+/* Les victoires restent identifiables par le V, le gras et la couleur. */
+.competition-layout table.table td.pool-victory { background:#e1f1e8; color:#19613f; font-weight:700; box-shadow:inset 0 -2px #93c5a8; }
+.competition-layout table.table tr:hover td.pool-victory { background:#cce7d8; color:#154d33; }
+.competition-layout td.pool-victory .team-pool-trigger { color:inherit; font-weight:700; border-bottom-color:#6da886; }
+
+/* Poules : victoires, ratio et participants indisponibles. */
+.competition-layout table.table td.pool-victory,
+.competition-layout table.table tr:hover td.pool-victory { background:#8bdfaf; color:#19613f; box-shadow:none; }
+.competition-layout table.table td.centre15 { background:#c8cfff; color:#000; font-weight:700; }
+.competition-layout table.table tr.overheader th.vide { background:#fff !important; border:0; }
+.competition-layout table.table tr.overheader th:first-child,
+.competition-layout table.table tr.overheader th:last-child { border-radius:0; }
+.competition-layout table.table tr.overheader > th { background-clip:padding-box; }
+.competition-layout table.table .pool-inactive,
+.competition-layout table.table tr.pool-inactive > td,
+.competition-layout table.table tr.pool-inactive > th,
+.competition-layout table.table tr:hover > td.pool-inactive,
+.competition-layout table.table tr.pool-inactive:hover > td { background:#e2e5e9 !important; color:#7c838d !important; box-shadow:none; }
+
+.competition-layout table.table tr.overheader th.pool-inactive { background:#e2e5e9 !important; color:#7c838d !important; }
+
+/* La police du menu ne varie ni au survol ni a la prise de focus. */
+:is(.competition-page,.journey-page) .navbar-default .navbar-nav > li > a,
+:is(.competition-page,.journey-page) .navbar-default .navbar-nav > li > a:hover,
+:is(.competition-page,.journey-page) .navbar-default .navbar-nav > li > a:focus,
+:is(.competition-page,.journey-page) .navbar-default .navbar-nav > .active > a,
+:is(.competition-page,.journey-page) .navbar-default .navbar-nav > .active > a:hover,
+:is(.competition-page,.journey-page) .navbar-default .navbar-nav > .active > a:focus { font:500 14px/20px Arial,Helvetica,sans-serif; font-variant:normal; }
+.competition-layout .bracket-continuous { padding:24px; }
+.bracket-continuous:focus-visible { outline:2px solid #779abd; outline-offset:3px; }
+.competition-layout table.table tr.elimine > td { background:#fbe5e6; color:#a3303b; font-weight:600; border-bottom-color:#f0c9cc; }
+.competition-layout table.table tr.elimine > td:first-child { box-shadow:none; }
+.competition-layout table.table tr.elimine:hover > td { background:#f6d5d8; color:#912332; }
+
+.bracket-to-sixteen { display:flex; flex-direction:column; gap:16px; }
+
+/* Les emplacements sans participant ne montrent ni carte ni connecteur. */
+.bracket-empty { visibility:hidden; }
+.bracket-empty::before,.bracket-empty::after,
+.bracket-missing > .branch::before { display:none; }
+
+/* Ne relier que deux cases existantes, sans trait vers un emplacement vide. */
+.bracket-continuous .entry.bracket-missing::before,
+.bracket-continuous .entry.bracket-missing::after,
+.bracket-continuous .bracket-missing > .branch > .entry::before,
+.bracket-continuous .bracket-missing > .branch > .entry::after { display:none; }
+.bracket-person { color:inherit; text-decoration:none; }
+.bracket-person:hover { color:inherit; text-decoration:none; cursor:pointer; }
+.bracket-person:focus-visible { outline:2px solid #527caa; outline-offset:-2px; }
+
+/* Informations sous les noms, sans positionnement superpose ni texte tronque. */
+.bracket-continuous .root,.bracket-continuous .entry { min-height:var(--bracket-row-height,110px); }
+.bracket-continuous .root .label { margin-top:0; transform:translateY(-50%); white-space:normal; }
+.bracket-continuous .match { width:100%; height:auto; min-height:55px; overflow:visible; }
+.bracket-continuous .tireur { min-width:0; width:100%; }
+.bracket-continuous .intitule { max-width:calc(100% - 38px); }
+.bracket-continuous .score { right:0; }
+.bracket-continuous .arbitre,.bracket-continuous .piste { position:static; top:auto; left:auto; display:block; max-width:100%; font-size:10px; line-height:14px; white-space:normal; overflow-wrap:anywhere; text-align:left; }
+.bracket-continuous .arbitre { margin-top:4px; }
+.bracket-person,.bracket-person:focus { text-decoration:none; cursor:pointer; }
+
+/* Metadonnees sous la carte : regler ici l'espacement et la disposition. */
+.bracket-match-meta { position:absolute; right:0; top:calc(50% + 38px); width:260px; padding:0 6px; display:flex; flex-wrap:wrap; gap:2px 12px; color:#61738a; font-size:10px; line-height:14px; text-align:left; overflow-wrap:anywhere; }
+.bracket-match-meta .match-referee { flex-basis:100%; }
+.bracket-match-meta .match-time { flex-shrink:0; }
+.bracket-match-meta .match-piste { flex:1 1 100px; min-width:0; }
+
+/* Cartes compactes avec le club sur une seconde ligne discrete. */
+.bracket-continuous .root .label { padding:4px 5px; }
+.bracket-continuous .match { min-height:40px; }
+.bracket-continuous .individual-match > .tireur { height:30px; }
+.bracket-club { max-width:100%; font-size:9px; line-height:10px; color:#718096; font-weight:400; text-align:left; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.bracket-match-meta { top:calc(50% + 36px); }
+.bracket-to-sixteen { gap:8px; }
+
+.bracket-continuous .individual-match > .tireur { height:20px; }
+.bracket-club { display:inline; margin-left:4px; font-size:9px; }
+.bracket-continuous .individual-match .intitule { display:flex; align-items:baseline; gap:4px; }
+.bracket-continuous .individual-match .bracket-person { flex:0 1 auto; min-width:0; overflow:hidden; text-overflow:ellipsis; }
+.bracket-continuous .individual-match .bracket-club { flex:0 1 auto; min-width:0; overflow:hidden; text-overflow:ellipsis; }
+
+/* Colonnes elargies, metadonnees sur une ligne et matchs rapproches. */
+.bracket-continuous .root .label { width:320px; }
+.bracket-continuous .branch { margin-right:360px; }
+.bracket-match-meta { width:320px; top:calc(50% + 28px); gap:2px 10px; }
+.bracket-match-meta .match-referee { flex:0 1 auto; min-width:0; }
+.bracket-match-meta .match-time { flex:0 0 auto; }
+.bracket-match-meta .match-piste { flex:0 1 auto; min-width:0; }
+

@@ -1,0 +1,28 @@
+body { font-family:dejavusans; font-size:9pt; color:#243449; }
+.brand { color:#527496; font-size:8pt; font-weight:bold; letter-spacing:1px; margin-bottom:10px; }
+h1 { font-size:20pt; color:#243449; margin:0 0 8px; font-weight:bold; }
+h2 { font-size:15pt; color:#3d628b; border-bottom:2px solid #d9e5f2; padding-bottom:8px; margin:22px 0 14px; }
+h3 { font-size:12pt; color:#3d628b; margin:18px 0 8px; }
+h4 { font-size:10pt; color:#526980; margin:14px 0 6px; }
+.metadata { font-size:8pt; color:#718096; margin:0 0 12px; }
+.count { color:#527496; font-size:9pt; margin:0 0 8px; }
+table { border-collapse:collapse; width:100%; margin-bottom:14px; font-size:8pt; }
+thead { display:table-header-group; }
+th { background:#eaf1f9; color:#3d628b; text-align:left; padding:7px 6px; border-bottom:1px solid #d6e2ef; font-weight:bold; }
+td { padding:6px; border-bottom:1px solid #e5ebf3; vertical-align:middle; }
+tr.odd td { background:#f6f8fc; }
+tr.even td { background:#fff; }
+.empty { color:#718096; padding:16px 0; }
+
+tr.gold td { background:#fbf0cc; }
+tr.silver td { background:#edf0f4; }
+tr.bronze td { background:#f3e3d5; }
+td.victory { background:#8bdfaf; color:#19613f; font-weight:bold; }
+td.ratio { background:#c8cfff; color:#000; font-weight:bold; }
+
+table.small-table { page-break-inside:avoid; }
+
+.pool-meta { font-size:8pt; font-weight:normal; color:#718096; }
+
+.pool-block { page-break-inside:avoid; }
+.pool-block table { page-break-inside:auto; }

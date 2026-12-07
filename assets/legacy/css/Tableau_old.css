@@ -1,0 +1,148 @@
+
+*, *:before, *:after {
+  box-sizing: border-box;
+}
+
+
+.root {
+  position: relative;
+ width: 1200px;
+}
+
+.branch {
+  position: relative;
+  margin-right: 300px;
+}
+.branch:before {
+  content: "";
+  width: 20px;
+  border-top: 2px solid #eee9dc;
+  position: absolute;
+  right: -40px;
+  top: 50%;
+  margin-top: 1px;
+}
+
+.entry {
+  position: relative;
+  min-height: 60px;
+}
+.entry:before {
+  content: "";
+  height: 100%;
+  border-right: 2px solid #eee9dc;
+  position: absolute;
+  right: -20px;
+}
+.entry:after {
+  content: "";
+  width: 20px;
+  border-top: 2px solid #eee9dc;
+  position: absolute;
+  right: -20px;
+  top: 50%;
+  margin-top: 1px;
+}
+.entry:first-child:before {
+  width: 10px;
+  height: 50%;
+  top: 50%;
+  margin-top: 2px;
+  border-radius: 0 10px 0 0;
+}
+.entry:first-child:after {
+  height: 10px;
+  border-radius: 0 10px 0 0;
+}
+.entry:last-child:before {
+  width: 10px;
+  height: 50%;
+  border-radius: 0 0 10px 0;
+}
+.entry:last-child:after {
+  height: 10px;
+  border-top: none;
+  border-bottom: 2px solid #eee9dc;
+  border-radius: 0 0 10px 0;
+  margin-top: -9px;
+}
+
+
+.label {
+  display: block;
+  width: 260px;
+  padding: 5px 10px;
+  line-height: 20px;
+  
+  border: 2px solid #eee9dc;
+  border-radius: 5px;
+  position: absolute;
+  right: 0;
+  top: 50%;
+  margin-top: -25px;
+}
+
+.match{
+width: 256px;
+height: 40px;
+overflow: hidden;
+}
+
+.tireur{
+position:relative;
+min-width: 256px;
+height: 20px;
+overflow: hidden;
+ -webkit-transition: width 2s,  background 2s; /* Safari */
+ transition-property: background, width;
+ transition-duration: 2s, 2s;
+}
+
+.intitule{
+max-width: 241px;
+}
+.score{
+position:absolute;
+top:0px;
+right:15px;
+}  
+  
+  
+body
+  {
+	background:#E4DAB8;
+    font-family: Verdana, sans-serif;
+	}
+
+h2
+{
+  margin-top:-1em;
+  margin-bottom:2em;
+}	
+
+
+.cbb {
+	padding:0 2em 0 2em;
+	margin:1.5em 1.5em 1.5em 1.5em;
+	min-width:620px;
+	background:#91A398;
+	border:1px solid #91A398;
+	-moz-border-radius : 20px;
+	width:100%;
+	}
+
+
+ .Tableau_vues div.vue:nth-child(2n)   .label{
+background-color: #B8D9DC;
+}	
+
+
+ .Tableau_vues div.vue:nth-child(2n+1) .label{
+    background-color: #FCC;  
+}
+
+.root   .label{
+background-color: #B8D9DC;
+}	
+
+

@@ -1,0 +1,3 @@
+'use strict';
+const xmlInput=document.getElementById('xml_file');
+if(xmlInput){xmlInput.addEventListener('change',()=>{const file=xmlInput.files[0],status=document.getElementById('xml-file-status');let error='';if(file&&file.size>5*1024*1024)error='Le fichier dépasse 5 Mo.';else if(file&&!/\.xml$/i.test(file.name))error='Choisissez un fichier XML.';xmlInput.setCustomValidity(error);status.textContent=error||(file?file.name+' · '+new Intl.NumberFormat('fr-FR',{maximumFractionDigits:1}).format(file.size/1024)+' Ko':'Choisissez votre fichier XML.');xmlInput.closest('.xml-upload-zone').classList.toggle('has-file',!!file&&!error);});}

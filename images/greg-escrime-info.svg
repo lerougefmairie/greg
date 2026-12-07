@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="76" viewBox="0 0 320 76" role="img" aria-labelledby="title"><title id="title">Greg escrime-info</title>
+<g transform="translate(3 6)">
+  <rect width="64" height="64" rx="15" fill="#243e5b"/>
+  <g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M26 26 21 37 38 44 46 53M21 37 11 49 6 52" stroke-width="5.5"/>
+    <path d="M25 28 34 32 43 27M24 28 16 29 12 23" stroke-width="4.5"/>
+    <path d="M40 23 45 30" stroke-width="2.5"/>
+  </g>
+  <path d="m44 26 15-9" fill="none" stroke="#8bdfaf" stroke-width="2" stroke-linecap="round"/>
+  <path d="M31 16c0 4-2 7-5 7s-6-3-6-7 2-6 5-6 6 2 6 6Z" fill="#fff"/>
+  <path d="m27 12 1 8" stroke="#243e5b" stroke-width="1.7" stroke-linecap="round"/>
+</g>
+<text x="79" y="52" fill="#243e5b" font-family="Arial,Helvetica,sans-serif" font-size="46" font-weight="700" font-style="italic" letter-spacing="-2">Greg</text>
+<path d="M202 23H310" stroke="#8bdfaf" stroke-width="2" stroke-linecap="round"/>
+<path d="m202 19 3 8" stroke="#527496" stroke-width="2" stroke-linecap="round"/>
+<text x="202" y="48" fill="#405f80" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="600" font-style="italic" letter-spacing="-.7">escrime-info</text>
+</svg>

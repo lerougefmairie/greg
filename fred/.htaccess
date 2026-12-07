@@ -1,0 +1,3 @@
+<FilesMatch "^(app|accueil|connexion|domain|fields|dashboard|dashboard-home|fencers|fencers-view|fencer-import|fencer-import-view|referees|referees-view|delete-view|referee-import|referee-import-view|statistics|statistics-view|formula|formula-view|pools|pools-view|dns|dns-view|dates|planning|pistes-view|horaires-view|pool-edit-view)\.php$">
+ Require all denied
+</FilesMatch>

@@ -1,0 +1,155 @@
+.Table{
+  font: 12 serif;
+  border: 0 solid black;
+  }
+
+body
+  {
+    background:#E4DAB8;
+    font-family: Verdana, sans-serif;
+  }
+h1
+{
+  color:#6E524B;
+}
+
+h5
+{
+font-size: 18px;
+  text-align: center;
+}
+
+.table-striped > tbody > tr:nth-of-type(odd) {
+  background-color: #EEE;
+}
+
+ 
+tr.overheader
+  {
+    background-color : #33605A;
+	color : #fff;
+  width: 500px
+  }
+
+  .table-hover > tbody > tr:hover {
+  background-color: #a6a6a6;
+  color : #FFFFFF; 
+}
+
+td.cercle1
+{
+    display: block;
+    height: 30px;
+    width: 30px;
+    border-radius: 100%;
+    background-color: #ffff66;
+    color: black;
+    text-align: center;
+    cursor:hand;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 2px;
+  }
+  td.cercle2
+{
+    display: block;
+    height: 30px;
+    width: 30px;
+    border-radius: 100%;
+    background-color: #666666;
+    color: white;
+    text-align: center;
+    cursor:hand;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 2px;
+  }
+  td.cercle3
+{
+    display: block;
+    height: 30px;
+    width: 30px;
+    border-radius: 100%;
+    background-color: #996633;
+    color: white;
+    text-align: center;
+    cursor:hand;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 2px;
+  }
+  
+td.centre
+{
+  text-align: center;
+  cursor:hand;
+  vertical-align: middle;
+}
+
+td.centre2
+{
+  text-align: center;
+  font-size: 24px;
+  cursor:hand;
+  display: inline-block;
+  vertical-align: middle;
+}
+td.centre3
+{
+  text-align: center;
+  vertical-align: middle;
+}
+th.centre3
+{
+ 
+  text-align: center;
+  font-weight: normal;
+}
+th.centre
+{
+ 
+  text-align: center;
+  cursor:hand;
+  font-weight: normal;
+}
+  
+td.compo
+{
+  font-size:1em;
+  text-align: center;
+    display: inline-block;
+  vertical-align: middle;
+  cursor:hand;
+}
+
+.navbar-brand
+img {
+width:90px
+}
+
+.navbar-brand
+{
+  margin-top: -12px
+}
+
+.navbar-default .navbar-nav>.active>a, .navbar-default .navbar-nav>.active>a:focus, .navbar-default .navbar-nav>.active>a:hover {
+  font:bold 18px 'new century schoolbook' serif ;
+  font-variant: small-caps;
+  color:#91A398;
+    background-color: #e7e7e7;
+}
+
+.navbar-default .navbar-nav>li>a {
+  font:bold 18px 'new century schoolbook' serif ;
+  font-variant: small-caps;
+  color:#B8CFC7;
+    background-color: transparent;
+}
+
+
+table.sortable th:not(.sorttable_sorted):not(.sorttable_sorted_reverse):not(.sorttable_nosort):after { 
+    content: " \25B4\25BE" 
+}
+
+.premier{
+background: black

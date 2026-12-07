@@ -1,0 +1,23 @@
+tr.overheader
+  {
+    background-color : #33605A !important;
+	color : #fff;
+  }
+
+tr.tableau
+  {
+   height:20.0pt;
+  }
+  
+
+tr.paire, tr:nth-child(odd)
+  {
+    background-color : #FFF;
+}
+
+tr.impaire, tr:nth-child(even)
+  {
+    background-color : #EEE;
+  }
+  
+

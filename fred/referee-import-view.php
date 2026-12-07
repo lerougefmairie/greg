@@ -1,0 +1,24 @@
+<?php
+$sources=[];$sourceRows=[];$generalRows=[];$importError='';
+$sourceId=filter_var($_GET['source']??0,FILTER_VALIDATE_INT)?:0;$lookup=is_string($_GET['lookup']??null)?mb_substr(trim($_GET['lookup']),0,100):'';
+try{
+ if($competition['tournament_id']){$q=$pdo->prepare('SELECT id,name FROM fred_competitions WHERE user_id=? AND tournament_id=? AND id<>? ORDER BY name');$q->execute([$user['id'],$competition['tournament_id'],$id]);$sources=$q->fetchAll();}
+ if(in_array($sourceId,array_map('intval',array_column($sources,'id')),true)){$q=$pdo->prepare('SELECT id,payload FROM fred_records WHERE competition_id=? AND kind=? ORDER BY id');$q->execute([$sourceId,'arbitres']);$sourceRows=$q->fetchAll();}
+ if($lookup!==''){
+  $q=$pdo->prepare('SELECT r.id,r.payload,c.name AS competition_name FROM fred_records r JOIN fred_competitions c ON c.id=r.competition_id WHERE c.user_id=? AND r.kind=? AND r.payload LIKE ? ORDER BY r.id DESC LIMIT 100');$q->execute([$user['id'],'arbitres','%'.str_replace(['%','_'],['\\%','\\_'],$lookup).'%']);$generalRows=$q->fetchAll();
+ }
+}catch(PDOException $e){$importError='La liste est momentanément indisponible.';}
+$open=$_GET['import']??'';
+?>
+<?php foreach(['one'=>'Importer un arbitre du tournoi','all'=>'Importer les arbitres d’une compétition'] as $mode=>$title):?>
+<dialog id="import-<?=$mode?>" class="fred-dialog" <?=$open===$mode?'data-auto-open':''?> aria-label="<?=h($title)?>"><button type="button" class="dialog-close" data-close aria-label="Fermer">×</button><h3><?=h($title)?></h3>
+<?php if(!$sources):?><p>Aucune autre compétition disponible dans ce tournoi.</p><?php else:?>
+<form method="get"><input type="hidden" name="competition" value="<?=$id?>"><input type="hidden" name="tab" value="arbitres"><input type="hidden" name="import" value="<?=$mode?>"><div class="form-group"><label for="source-<?=$mode?>">Compétition source</label><select class="form-control" id="source-<?=$mode?>" name="source" required><option value="">Choisir…</option><?php foreach($sources as $source):?><option value="<?=(int)$source['id']?>" <?=$sourceId===(int)$source['id']?'selected':''?>><?=h($source['name'])?></option><?php endforeach;?></select></div><button class="btn btn-default">Afficher les arbitres</button></form>
+<?php if($sourceRows):?><hr><form method="post" action="fred.php?competition=<?=$id?>&amp;tab=arbitres"><?=$csrf?><input type="hidden" name="action" value="import_<?=$mode?>"><input type="hidden" name="source_id" value="<?=$sourceId?>">
+<?php if($mode==='one'):?><div class="form-group"><label for="source-record">Arbitre à importer</label><select class="form-control" id="source-record" name="source_record" required><?php foreach($sourceRows as $r):$p=fredRefereeDefaults(json_decode($r['payload'],true)?:[]);?><option value="<?=(int)$r['id']?>"><?=h($p['last_name'].' '.$p['first_name'].' · '.$p['club'])?></option><?php endforeach;?></select></div><?php else:?><p><?=count($sourceRows)?> arbitre(s) à importer.</p><?php endif;?>
+<p class="text-muted">Les doublons et fiches incomplètes sont ignorés. La présence sera mise à Oui.</p><button class="btn btn-primary">Importer <?=$mode==='all'?'tous les arbitres':'la sélection'?></button></form><?php elseif($sourceId):?><p>Aucun arbitre disponible.</p><?php endif;?>
+<?php endif;?></dialog><?php endforeach;?>
+<dialog id="import-general" class="fred-dialog" <?=$open==='general'?'data-auto-open':''?> aria-label="Base générale Fred"><button type="button" class="dialog-close" data-close aria-label="Fermer">×</button><h3>Importer depuis la base générale de Fred</h3><p class="text-muted">Rechercher parmi les arbitres de toutes vos compétitions Fred.</p>
+<form method="get"><input type="hidden" name="competition" value="<?=$id?>"><input type="hidden" name="tab" value="arbitres"><input type="hidden" name="import" value="general"><div class="form-group"><label for="lookup">Nom, prénom ou licence</label><input class="form-control" type="search" name="lookup" id="lookup" value="<?=h($lookup)?>" maxlength="100" required></div><button class="btn btn-default">Rechercher</button></form>
+<?php if($importError):?><p role="alert"><?=h($importError)?></p><?php endif;?>
+<?php if($generalRows):?><hr><form method="post" action="fred.php?competition=<?=$id?>&amp;tab=arbitres"><?=$csrf?><input type="hidden" name="action" value="import_general"><div class="form-group"><label for="general-id">Arbitre (100 premiers résultats maximum)</label><select class="form-control" id="general-id" name="general_id" required><?php foreach($generalRows as $r):$p=fredRefereeDefaults(json_decode($r['payload'],true)?:[]);?><option value="<?=(int)$r['id']?>"><?=h($p['last_name'].' '.$p['first_name'].' · '.$p['club'].' — '.$r['competition_name'])?></option><?php endforeach;?></select></div><button class="btn btn-primary">Importer la sélection</button></form><?php elseif($lookup!==''):?><p>Aucun résultat.</p><?php endif;?></dialog>

@@ -1,0 +1,2 @@
+'use strict';
+setInterval(async()=>{if(document.hidden||document.querySelector('#pool-ranking-live input:checked')||document.activeElement?.closest('#pool-ranking-live form'))return;try{const response=await fetch(location.href,{cache:'no-store'});if(!response.ok)return;const doc=new DOMParser().parseFromString(await response.text(),'text/html'),next=doc.getElementById('pool-ranking-live'),current=document.getElementById('pool-ranking-live');if(next&&current)current.replaceWith(next);}catch(e){}},20000);
