@@ -1,7 +1,7 @@
 <?php
 $cheminResultats = "./resultats/";
-$cheminModule = "http://www.escrime-info.com/gregxml/Results/";
-$cheminGreg = "http://www.escrime-info.com/gregxml/Greg/";
+$cheminGreg = "https://greg.escrime-info.com/";
+$cheminModule = $cheminGreg . "resultats/";
 
 
 
@@ -123,7 +123,7 @@ function Rafraichir_listes_derniers_resultats_tree(){
 	SortByDate($Files);	
 	
 	
-$result = '<link href="http://www.escrime-info.com/gregxml/Greg/css/accordeon.css" rel="stylesheet"><div id="accordeon" class="accordeon"><ul>';
+$result = '<link href="/css/accordeon.css" rel="stylesheet"><div id="accordeon" class="accordeon"><ul>';
 reset($Files);
 $titreUl='aaa';
 for ($j=count($Files)-1; $j >= count($Files)-100; $j--)

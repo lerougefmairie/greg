@@ -1,7 +1,7 @@
 <?php
 $cheminResultats = "./resultats/";
-$cheminModule = "http://www.escrime-info.com/gregxml/Results/";
-$cheminGreg = "http://127.0.0.1/Greg/";
+$cheminGreg = "https://greg.escrime-info.com/";
+$cheminModule = $cheminGreg . "resultats/";
 
 function LoadFiles($dir,$filter="")
 {

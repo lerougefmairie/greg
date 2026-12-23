@@ -1,14 +1,14 @@
 <?php 
-include('fonctions_communes.php');
+require_once __DIR__ . '/fonctions_communes.php';
 require_once("includes/legacy/outils.php");
 require_once("includes/legacy/Connection.php");
 require_once("includes/legacy/outilsLecture.php");	
 require_once("includes/legacy/lectureIndividuel.php");	
 
-function erreurValidationImport($message, int $statut)
+function erreurValidationImport($message, $statut)
 {
 	http_response_code($statut);
-	if (($_POST['reponse_import'] ?? '') === 'json')
+	if (isset($_POST['reponse_import']) && $_POST['reponse_import'] === 'json')
 	{
 		header('Content-Type: application/json; charset=UTF-8');
 		echo json_encode(['erreur' => html_entity_decode($message, ENT_QUOTES, 'UTF-8')]);
@@ -36,6 +36,9 @@ if (isset($_GET["fichier"]))
 {
 	if (isset($_GET["valide"]))
 	{
+        if (!is_string($_GET['fichier']) || !preg_match('/^greg_[a-f0-9]{32}\.xml$/D', $_GET['fichier']))
+            erreurValidationImport('D&eacute;p&ocirc;t temporaire incorrect. Veuillez renvoyer le XML.', 422);
+
 		if ( ($_POST['categorie'] == 'V1')||($_POST['categorie'] == 'V2')||($_POST['categorie'] == 'V3')||($_POST['categorie'] == 'V4')||($_POST['categorie'] == 'V34'))
 		{
 			$cat = 'V';
@@ -62,13 +65,19 @@ if (isset($_GET["fichier"]))
 		//supprimer les doubles espaces
 		$userfile_name = preg_replace('/\s{2,}/', ' ', $userfile_name);
 		
-		$dossierResultat = dirname($userfile_name);
+        // Conserver le chemin relatif pour la base et les liens de classement.
+        if (!preg_match('~^\./resultats/[A-Za-z0-9]+/[A-Za-z0-9]+/[^/]+\.xml$~D', $userfile_name)
+            || strpos($userfile_name, chr(92)) !== false || strpos($userfile_name, chr(0)) !== false)
+            erreurValidationImport('Chemin de destination incorrect. V&eacute;rifiez les informations de la comp&eacute;tition.', 422);
+
+        $destination = __DIR__ . '/' . $userfile_name;
+        $dossierResultat = dirname($destination);
 		if (!is_dir($dossierResultat) && !@mkdir($dossierResultat, 0777, true) && !is_dir($dossierResultat))
 		{
 			erreurValidationImport('Impossible de cr&eacute;er le dossier de destination des r&eacute;sultats.', 500);
 		}
 
-		$dossierBlocs = './blocs';
+		$dossierBlocs = __DIR__ . '/blocs';
 		if (!is_dir($dossierBlocs) && !@mkdir($dossierBlocs, 0777) && !is_dir($dossierBlocs))
 		{
 			erreurValidationImport('Impossible de cr&eacute;er le dossier des listes de r&eacute;sultats.', 500);
@@ -90,7 +99,8 @@ if (isset($_GET["fichier"]))
         $datestr = DateFromNomFichier($fichier);
 
 
-		$baltic_xml = @file_get_contents($_GET["fichier"]);
+        $fichierTemporaire = __DIR__ . '/temp/' . $_GET['fichier'];
+        $baltic_xml = @file_get_contents($fichierTemporaire);
 		if ($baltic_xml === false)
 		{
 			erreurValidationImport('Impossible de lire le fichier XML temporaire. Veuillez le renvoyer.', 500);
@@ -135,8 +145,8 @@ if (isset($_GET["fichier"]))
 			erreurValidationImport('Impossible de v&eacute;rifier la base Greg avant l\'import.', 500);
 		}
 
-		$ajouterAuLive = $_POST['status'] == 'L' && !file_exists($userfile_name);
-		if (!@rename($_GET["fichier"], $userfile_name))
+		$ajouterAuLive = $_POST['status'] == 'L' && !file_exists($destination);
+		if (!@rename($fichierTemporaire, $destination))
 		{
 			erreurValidationImport('Impossible de d&eacute;placer le fichier XML vers le dossier des r&eacute;sultats.', 500);
 		}
@@ -184,7 +194,7 @@ if (isset($_GET["fichier"]))
 			'fichier' => $userfile_name,
 			'mode' => 'Classement',
 		]);
-		if (($_POST['reponse_import'] ?? '') === 'json')
+		if (isset($_POST['reponse_import']) && $_POST['reponse_import'] === 'json')
 		{
 			header('Content-Type: application/json; charset=UTF-8');
 			echo json_encode(['classement' => $urlClassement]);
@@ -201,23 +211,34 @@ if (isset($_GET["fichier"]))
 	}
 	else
 	{
-	    $userfile_name = './temp/'.$_FILES['ficXML']['name'];
-		if (!move_uploaded_file($_FILES['ficXML']['tmp_name'], $userfile_name)) 
-		{
-			echo 'Erreur lors du d placement du fichier !';
-		}
-		else
-		{	
-			$xml = new DomDocument;
-			if(!$xml->load($userfile_name)) 
-			{
-				echo "Erreur lors de l'analyse du document,  êtes-vous certain qu'il s'agit d'un fichier XML ?\n";
-				exit;
-			}
-			
-		$root = $xml->documentElement;
-		$type_competition = $root->nodeName;
-		verifierTypeXmlResultats($type_competition);
+        if (!isset($_FILES['ficXML']['error']) || $_FILES['ficXML']['error'] !== UPLOAD_ERR_OK)
+            erreurValidationImport('Veuillez envoyer un fichier XML valide.', 400);
+
+        $xml = new DomDocument;
+        if (!@$xml->load($_FILES['ficXML']['tmp_name'], LIBXML_NONET))
+            erreurValidationImport("Erreur lors de l'analyse du document, êtes-vous certain qu'il s'agit d'un fichier XML ?", 422);
+
+        $root = $xml->documentElement;
+        $type_competition = $root->nodeName;
+        verifierTypeXmlResultats($type_competition);
+
+        // Deux envois portant le même nom doivent rester indépendants.
+        $dossierTemporaire = __DIR__ . '/temp';
+        if (!is_dir($dossierTemporaire) || !is_writable($dossierTemporaire))
+            erreurValidationImport('Le dossier temp de Greg est absent ou non accessible en &eacute;criture.', 500);
+
+        if (function_exists('random_bytes'))
+            $identifiant = random_bytes(16);
+        else
+        {
+            $identifiant = openssl_random_pseudo_bytes(16, $fort);
+            if (!$fort || strlen($identifiant) !== 16)
+                erreurValidationImport('Impossible de cr&eacute;er le fichier temporaire.', 500);
+        }
+        $fichierTemporaire = $dossierTemporaire . '/greg_' . bin2hex($identifiant) . '.xml';
+        if (!move_uploaded_file($_FILES['ficXML']['tmp_name'], $fichierTemporaire))
+            erreurValidationImport('Impossible de d&eacute;poser le fichier XML.', 500);
+
 		$xmlFileId = "0";
 		if ($root->hasAttribute("ID")) {
 			$xmlFileId = $root->getAttribute("ID");
@@ -235,9 +256,9 @@ if (isset($_GET["fichier"]))
 		<div class="col-xs-12 col-md-7 col-md-offset-2">
 		<div class="panel panel-warning">
 		<div class="panel-heading" style="text-align:center; font-weight:bold;">Vérifier les informations</div>';    	
-		echo '<div class="assistant">A partir du fichier "'.$_FILES['ficXML']['name'].'", nous avons pu déterminer les paramètres suivants pour la compétition. Veuillez vérifier ces informations avant de valider votre envoi.</div>';
+		echo '<div class="assistant">A partir du fichier "'.htmlspecialchars($_FILES['ficXML']['name'], ENT_QUOTES, 'UTF-8').'", nous avons pu déterminer les paramètres suivants pour la compétition. Veuillez vérifier ces informations avant de valider votre envoi.</div>';
 		echo '<div class="container"><div class="col-md-8 col-md-offset-2"><h3>Compétition</h3>';
-		$actionValidation = './envoyer.php?' . http_build_query(['fichier' => $userfile_name, 'valide' => 1]);
+		$actionValidation = './envoyer.php?' . http_build_query(['fichier' => basename($fichierTemporaire), 'valide' => 1]);
 		echo '<form name="ValidationResultat" id="ValidationResultat" action="' . htmlspecialchars($actionValidation, ENT_QUOTES, 'UTF-8') . '" method="post" enctype="multipart/form-data">';
 		echo '<input type="hidden" name="type_competition" value="'.$type_competition.'">';
 		echo '<fieldset id="Cat" class="Categorie">';
@@ -464,10 +485,15 @@ echo '<option value="V34"';
 		</script>
 		</body></html>
 		<?php
-	}}
+	}
 }
 else
-{		?>
+{
+    // Depuis l'ancien site, envoyer directement le formulaire au nouveau Greg.
+    $actionEnvoi = './envoyer.php?fichier=1';
+    if (isset($_SERVER['HTTP_HOST']) && preg_match('/^(www\.)?escrime-info\.com(:[0-9]+)?$/iD', $_SERVER['HTTP_HOST']))
+        $actionEnvoi = $cheminGreg . 'envoyer.php?fichier=1';
+    ?>
 	<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="fr">
 	<head><link rel="icon" type="image/svg+xml" href="images/favicon.svg?v=20261116-greg">
 		<title>Greg 2.5</title>
@@ -476,7 +502,6 @@ else
     	<meta name="viewport" content="width=device-width, initial-scale=1" />
     	<LINK rel="stylesheet" type="text/css" href="css/Classement1.css" />
     	<link href="css/bootstrap.css" rel="stylesheet" />
-		<script language="javaScript">function envoi(){document.PosterFichier.action="./envoyer.php?fichier="+document.PosterFichier.ficXML.value;document.PosterFichier.submit();}</script>
 		<link href="./css/stylesheet.css" rel="stylesheet" type="text/css" />
 	<link rel="stylesheet" href="css/site-navigation.css?v=20261116d"/><script src="js/site-navigation.js?v=20261116b" defer></script></head>
 	
@@ -529,7 +554,7 @@ $(function() {
 				<div class="container">
 					<div class="col-md-8 col-md-offset-2">      
         			<h3>Fichier XML</h3>
-					<form name="PosterFichier" id="PosterFichier" action="javascript:envoi();" method="post" enctype="multipart/form-data">
+					<form name="PosterFichier" id="PosterFichier" action="<?= htmlspecialchars($actionEnvoi, ENT_QUOTES, 'UTF-8') ?>" method="post" enctype="multipart/form-data">
     
     					<div class="form-group">
         					<div class="input-group input-file" name="ficXML">
@@ -541,7 +566,7 @@ $(function() {
     				</div>
     
     				<div class="form-group">
-        			<button type="submit" class="btn btn-primary pull-right" onclick="javascript:document.PosterFichier.submit();">Envoyer</button>
+        			<button type="submit" class="btn btn-primary pull-right">Envoyer</button>
         			<button type="reset" class="btn btn-danger" onclick="history.back();">Retour</button>
     				</div>
 					</form>
