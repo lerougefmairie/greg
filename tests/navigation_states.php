@@ -18,14 +18,18 @@ foreach (['Tireur', 'Equipe'] as $node) {
             if (str_contains($html, '&amp;mode='.$mode.'"') !== $shown) throw new RuntimeException("Menu $node $state $mode incorrect");
         }
         if (!str_contains($html, 'Fichier FFF') || !str_contains($html, 'Fichier PDF')) throw new RuntimeException('Exports disparus');
+        if (!preg_match('~Fichier FFF</a></li>\s*<li><a href="/api/">API</a></li>~', $html))
+            throw new RuntimeException('API doit suivre Fichier FFF');
     }
 }
 echo "OK menus individuels/equipes : donnees absentes, partielles, completes et matchs vides\n";
 
 ob_start(); require __DIR__ . '/../templates/_site_navbar.php'; $menu = ob_get_clean();
 if (!preg_match('/<ul class="dropdown-menu">(.*?)<\/ul>/s', $menu, $items)) throw new RuntimeException('Menu Autres absent');
-if (substr_count($items[1], '<a ') !== 1 || !str_contains($items[1], 'href="envoyer.php"')) throw new RuntimeException('Autres doit seulement contenir Envoyer');
+preg_match_all('/<a href="([^"]+)"/', $items[1], $liens);
+if ($liens[1] !== array('envoyer.php', '/api/'))
+    throw new RuntimeException('Autres doit contenir Envoyer puis API');
 foreach (['competitions.php', 'ChercheEpreuve.php', 'ChercheTireur.php', 'ChercheArbitre.php'] as $target) {
     if (!str_contains($menu, 'href="'.$target.'"')) throw new RuntimeException('Lien principal absent : '.$target);
 }
-echo "OK menu public : quatre liens principaux et Envoyer seul dans Autres\n";
+echo "OK menu public : quatre liens principaux et Envoyer puis API dans Autres\n";

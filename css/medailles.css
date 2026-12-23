@@ -1,0 +1,35 @@
+.competition-medailles .competition-view-title { flex-wrap:wrap; }
+.competition-medailles .competition-view-title span,.competition-medailles main p { color:#526883; font-size:14px; }
+.palmares { color:#243449; font:14px/1.5 Arial,sans-serif; }
+.ligne-medaille,.detail-medaille { display:grid; align-items:center; padding:11px 8px; border-bottom:1px solid #e6edf5; gap:8px; }
+.ligne-medaille { grid-template-columns:9% 29% repeat(4,1fr); text-align:center; }
+.ligne-medaille span:nth-child(2) { text-align:left; overflow-wrap:anywhere; }
+.entete-medaille { background:#edf3fa; color:#496582; font-size:12px; font-weight:bold; }
+.palmares summary { cursor:pointer; list-style:none; }
+.palmares summary::-webkit-details-marker { display:none; }
+.palmares summary span:first-child::before { content:"›"; display:inline-block; margin-right:12px; color:#527caa; }
+.palmares details[open] summary span:first-child::before { transform:rotate(90deg); }
+.palmares details:nth-child(even) { background:#f8fafd; }
+.palmares .rang-1 { background:#fbf0cc; }
+.palmares .rang-2 { background:#edf0f4; }
+.palmares .rang-3 { background:#f3e3d5; }
+.palmares summary:not(.rang-1, .rang-2, .rang-3):hover { background:#eaf2fb; }
+.palmares i { display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:7px; }
+.metal-1 { background:#eab22e; }
+.metal-2 { background:#9daec2; }
+.metal-3 { background:#cc8250; }
+.detail-medaille { grid-template-columns:1fr 2fr 2fr 3fr; background:#f6f9fd; font-size:13px; overflow-wrap:anywhere; }
+.detail-medaille a { text-align:right; }
+@media(max-width:767px) {
+    .competition-medailles .table-responsive { padding:0; }
+    .ligne-medaille {
+        grid-template-columns:34px minmax(0,1fr) 26px 40px 42px 32px;
+        font-size:12px; gap:3px; padding:12px 4px;
+    }
+    .entete-medaille { font-size:11px; }
+    .entete-medaille i { display:block; margin:0 auto 3px; }
+    .palmares summary span:first-child::before { margin-right:4px; }
+    .detail-medaille { grid-template-columns:78px minmax(0,1fr); }
+    .detail-medaille span:nth-child(3), .detail-medaille a { grid-column:2; text-align:left; }
+    .detail-medaille span:nth-child(3) { color:#526883; }
+}

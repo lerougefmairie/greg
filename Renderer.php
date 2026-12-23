@@ -11,6 +11,8 @@ class Renderer
         'Tableau',
         'Tableaux',
         'Inscrits',
+        'Arbitres',
+        'Medailles',
         'fff',
     ];
 
@@ -42,6 +44,12 @@ class Renderer
         $data['canExportFff'] = in_array($doctype, ['CompetitionIndividuelle', 'CompetitionParEquipes'], true);
 
         $tplPath = __DIR__ . '/templates/' . $folder . '/' . $mode . '.php';
+
+        if ($mode === 'Arbitres')
+            $tplPath = __DIR__ . '/templates/arbitres.php';
+
+        if ($mode === 'Medailles')
+            $tplPath = __DIR__ . '/templates/medailles.php';
 
         if (!is_file($tplPath)) {
             throw new RuntimeException(

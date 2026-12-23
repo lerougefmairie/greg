@@ -2,9 +2,12 @@
 declare(strict_types=1);
 require_once __DIR__ . '/EpreuveParserEquipe.php';
 
+require_once __DIR__ . '/activite_arbitres.php';
+
 class EpreuveParser
 {
     use EpreuveParserEquipeTrait;
+    use ActiviteArbitres;
     private SimpleXMLElement $xml;
     public string $doctype;
 
@@ -45,12 +48,16 @@ class EpreuveParser
                 'Parcours'   => $this->parseCompetitionIndividuelleParcours((int)($params['tireur_id'] ?? 0)),
                 'Poules'     => $this->parsePoules(),
                 'Tableau'  => $this->parseTableau(),
+                'Arbitres' => $this->activiteArbitres(),
+                'Medailles' => array('podium' => $this->podium()),
                 'Inscrits'   => $this->parseInscrits(),
                 default      => $this->parseCompetitionIndividuelle(),
             },
             'CompetitionParEquipes' => match ($mode) {
                 'fff' => $this->parseFffPE(),
                 'Parcours' => $this->parseParcoursPE((int)($params['tireur_id'] ?? 0)),
+                'Arbitres' => $this->activiteArbitres(),
+                'Medailles' => array('podium' => $this->podium()),
                 'Inscrits' => $this->parseInscritsPE(),
                 'Poules'   => $this->parsePoulesPE(),
                 'Tableau'  => $this->parseTableauPE(),
@@ -89,10 +96,38 @@ class EpreuveParser
         $container = $node === 'Equipe' ? 'Equipes' : 'Tireurs';
         return [
             'Inscrits' => true,
+            'Arbitres' => $this->aDesArbitres(),
             'Poules' => (bool)$this->xml->xpath('./Phases/TourDePoules/Poule/' . $node . '[@REF > 0]'),
             'Tableau' => (bool)$this->xml->xpath('./Phases/PhaseDeTableaux/SuiteDeTableaux/Tableau/Match/' . $node . '[@REF > 0]'),
             'Classement' => (bool)$this->xml->xpath('./' . $container . '/' . $node . '[@Classement > 0]'),
         ];
+    }
+
+    // Ne parcourir que les places médaillées, sans charger les matchs ni les membres des équipes.
+    public function podium()
+    {
+        $equipes = $this->doctype === 'CompetitionParEquipes';
+        $chemin = $equipes ? './Equipes/Equipe' : './Tireurs/Tireur';
+        $podium = array();
+        foreach ($this->xml->xpath($chemin . '[@Classement=1 or @Classement=2 or @Classement=3]') as $participant)
+        {
+            $statut = (string)$participant['Statut'];
+            if (!$equipes && ($statut === 'E' || $statut === 'F' || (string)$participant['Rang'] === '0'))
+                continue;
+
+            $nom = trim((string)$participant['Nom'] . ' ' . (string)$participant['Prenom']);
+            $club = trim((string)$participant['Club']);
+            if ($equipes && $club === '')
+                $club = $nom;
+
+            $podium[] = array(
+                'place' => (int)$participant['Classement'],
+                'nom' => $nom,
+                'club' => mb_strtoupper($club, 'UTF-8'),
+                'nation' => strtoupper(trim((string)$participant['Nation']))
+            );
+        }
+        return $podium;
     }
 
     private function parseFffPE(): array

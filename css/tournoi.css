@@ -1,0 +1,9 @@
+#tournoi.open > a { background:#edf3fa; color:#345f8a; }
+#tournoi .dropdown-menu { left:0; right:auto; min-width:min(330px,94vw); max-height:65vh; overflow-y:auto; padding:6px 0; border:1px solid #dfe7f0; border-radius:0 0 9px 9px; box-shadow:0 9px 22px #24344920; }
+#tournoi .dropdown-header { padding:8px 16px; color:#61738a; font:600 13px Arial,sans-serif; border-bottom:1px solid #edf3fa; white-space:normal; }
+#tournoi .dropdown-menu a { padding:10px 16px; color:#243449; font:14px Arial,sans-serif; white-space:normal; }
+#tournoi small { display:block; color:#61738a; margin-top:4px; font-size:13px; }
+#tournoi a:hover, #tournoi a:focus, #tournoi [aria-current] { background:#edf3fa; color:#345f8a; }
+#tournoi [aria-current] { box-shadow:inset 3px 0 #779abd; font-weight:bold; }
+#tournoi [aria-current]::after { content:"\2713"; position:absolute; right:16px; top:10px; }
+#tournoi .dropdown-menu [aria-current] { position:relative; padding-right:34px; }

@@ -184,7 +184,7 @@ trait EpreuveParserEquipeTrait
         $tours = [];
         foreach ($this->xml->Phases->TourDePoules ?? [] as $tour) {
             $ta     = $tour->attributes();
-            $tourId = (string)($ta['ID'] ?? '');
+            $tourId = preg_replace('/^(?:Tour\s*)?n[°º]\s*/iu', '', trim((string)($ta['ID'] ?? '')));
 
             $classementTour = [];
             foreach ($tour->Equipe ?? [] as $e) {
@@ -245,7 +245,7 @@ trait EpreuveParserEquipeTrait
                     'arbitre'       => $arbitresIdx[$arbRef] ?? '',
                     'equipes'       => $equipesDansPoule,
                     'scores'        => $scores,
-                    'matchs'        => array_map(fn($m) => $this->describeMatchPE($m, $equipesIdx, $arbitresIdx, 'Tour ' . $tourId . ' - Poule ' . $pouleId, $poule), iterator_to_array($poule->Match, false)),
+                    'matchs'        => array_map(fn($m) => $this->describeMatchPE($m, $equipesIdx, $arbitresIdx, 'Tour n°' . $tourId . ' - Poule ' . $pouleId, $poule), iterator_to_array($poule->Match, false)),
                     'avecResultats' => count($equipesDansPoule) > 0,
                 ];
             }

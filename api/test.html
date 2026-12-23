@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="referrer" content="no-referrer">
+    <title>Tester l’API · Greg</title>
+    <link rel="icon" href="../images/favicon.svg">
+    <link rel="stylesheet" href="../css/greg5.css?v=mobile-tableau">
+    <link rel="stylesheet" href="../css/bootstrap.css">
+    <link rel="stylesheet" href="../css/competition.css?v=podium2">
+    <link rel="stylesheet" href="../css/site-navigation.css">
+    <link rel="stylesheet" href="api.css?v=2">
+    <script src="../js/site-navigation.js" defer></script>
+    <script src="test.js?v=3" defer></script>
+</head>
+<body class="competition-page">
+<!-- MENU GREG -->
+<main class="competition-layout">
+    <header class="competition-heading">
+        <h4>API Greg</h4>
+        <h5>Chaque requête utilise le quota de ta clé.</h5>
+        <div class="competition-view-title">
+            <h1>Tester l’API</h1>
+            <a class="btn btn-default" href="./">Accès développeur</a>
+        </div>
+    </header>
+    <p id="message" class="alert alert-danger" role="status" hidden></p>
+    <section class="table-responsive panneau">
+        <form id="essai" autocomplete="off">
+            <label>Clé API<input class="form-control" type="password" id="jeton" required autocomplete="off" placeholder="greg_…"></label>
+            <p>Colle la clé obtenue après validation, avec ou sans le préfixe Bearer. Elle commence par <b>greg_</b> suivi de 64 caractères.</p>
+            <div class="ligne">
+                <label>Requête<select class="form-control" id="route">
+                    <option value="competitions">Compétitions</option>
+                    <option value="competitions/ID">Fiche d’une compétition</option>
+                    <option value="competitions/ID/classement">Classement</option>
+                    <option value="competitions/ID/arbitres">Arbitres de l’épreuve</option>
+                    <option value="competitions/ID/matchs">Matchs de l’épreuve</option>
+                    <option value="competitions/ID/resultats">Résultats de l’épreuve</option>
+                    <option value="arbitres">Tous les arbitres</option>
+                    <option value="matchs">Tous les matchs</option>
+                    <option value="resultats">Derniers résultats</option>
+                </select></label>
+                <label>Épreuve<input class="form-control" id="epreuve" type="number" min="1" value="27809" required></label>
+                <label>Année<input class="form-control" id="annee" type="number" min="1900" max="9998"></label>
+                <label>Lieu<input class="form-control" id="lieu" maxlength="120"></label>
+                <label>Page<input class="form-control" id="page" type="number" min="1" max="1000000" value="1"></label>
+                <label>Limite<input class="form-control" id="limite" type="number" min="1" max="100" value="25"></label>
+            </div>
+            <button class="btn btn-primary" id="executer">Exécuter</button>
+            <button class="btn btn-default" type="reset">Effacer</button>
+        </form>
+        <code id="adresse"></code>
+        <p id="bilan" role="status"></p>
+        <pre id="reponse" hidden></pre>
+    </section>
+</main>
+</body>
+</html>

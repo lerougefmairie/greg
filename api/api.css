@@ -1,0 +1,24 @@
+[hidden] { display:none !important; }
+.grille { display:grid; grid-template-columns:1.55fr 1fr; gap:24px; align-items:start; }
+.grille > section { min-width:0; }
+.competition-layout .panneau { padding:20px; overflow-wrap:anywhere; }
+.competition-layout .panneau h5,.panneau h2 { margin:0 0 16px; font-size:17px; color:#3d628b; font-weight:600; }
+.competition-layout label { display:block; margin-bottom:16px; }
+.competition-layout .form-control { margin-top:6px; font-weight:400; }
+.ligne { display:flex; flex-wrap:wrap; gap:12px; margin-bottom:14px; align-items:center; }
+.ligne label { flex:1; min-width:120px; margin:0; }
+#identification { max-width:480px; margin:0 auto; }
+.notice { padding:18px 10px 0; }
+.competition-layout code, .etat { display:block; padding:12px; margin:12px 0; background:#edf3fa; color:#3d628b; overflow-wrap:anywhere; white-space:pre-wrap; }
+.usage, #reponse { white-space:pre-wrap; }
+.contact { color:#61738a; }
+#reponse { max-height:520px; background:white; }
+#suivi:not([hidden]) + .grille { grid-template-columns:1fr; }
+@media(max-width:900px) {
+    .grille { display:flex; flex-direction:column; gap:0; }
+    .grille > section { width:100%; }
+    #inscription { order:-1; }
+    .competition-layout .form-control { font-size:16px; }
+    .competition-layout #documentation table.table td { white-space:normal; overflow-wrap:anywhere; }
+    .competition-view-title { flex-wrap:wrap; }
+}

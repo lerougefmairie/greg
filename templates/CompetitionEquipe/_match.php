@@ -13,7 +13,7 @@ foreach ($match['equipes'] as $participant) {
     $name = ($rank > 0 ? '<span style="font-size:0.7em">' . $rank . ' </span>' : '');
     if ($team['nation'] !== '') $name .= '<img src="images/drapeaux/' . teamEscape($team['nation']) . '.png" alt="' . teamEscape($team['nation']) . '" style="height:11px;vertical-align:baseline"> ';
     $name .= teamEscape($team['nom']);
-    $rows[] = '<div class="tireur"><div class="intitule"' . $bold . '>' . $name . '</div>'
+    $rows[] = '<div class="tireur"><div class="intitule" data-membres="' . membresRechercheEquipe($team) . '"' . $bold . '>' . $name . '</div>'
         . ($solo && !bracketSpecialStatus($participant['statut']) ? '' : '<div class="score"' . $bold . '>' . teamEscape(bracketScoreLabel($participant['statut'], $participant['score'])) . '</div>') . '</div>';
 }
 if ($solo) {

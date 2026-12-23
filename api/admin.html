@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="referrer" content="no-referrer">
+    <title>Gestion des accès · Greg</title>
+    <link rel="icon" href="../images/favicon.svg">
+    <link rel="stylesheet" href="../css/greg5.css?v=mobile-tableau">
+    <link rel="stylesheet" href="../css/bootstrap.css">
+    <link rel="stylesheet" href="../css/competition.css?v=podium2">
+    <link rel="stylesheet" href="../css/site-navigation.css">
+    <link rel="stylesheet" href="api.css?v=2">
+    <script src="../js/site-navigation.js" defer></script>
+    <script src="portail.js?v=2" defer></script>
+</head>
+<body class="competition-page">
+<!-- MENU GREG -->
+<main class="competition-layout">
+    <header class="competition-heading">
+        <h4>API Greg</h4>
+        <h5>Administration de l’API</h5>
+        <div class="competition-view-title">
+            <h1>Gestion des accès</h1>
+            <a class="btn btn-default" href="./">Accès développeur</a>
+        </div>
+    </header>
+    <p id="message" class="alert alert-danger" role="status" hidden></p>
+    <section class="table-responsive panneau" id="identification">
+        <h5>Connexion</h5>
+        <form id="connexion">
+            <label>Mot de passe d’administration de l’API<input class="form-control" type="password" name="mot_de_passe" autocomplete="current-password" required></label>
+            <button class="btn btn-primary">Se connecter</button>
+        </form>
+    </section>
+    <div id="gestion" hidden>
+        <div class="ligne">
+            <button class="btn btn-default" id="charger">Actualiser</button>
+            <button class="btn btn-default" id="sortir">Déconnexion</button>
+        </div>
+        <p>Toutes les clés actives ont les mêmes droits de lecture. Les quotas de chaque clé se renouvellent à chaque minute, heure et jour UTC.</p>
+        <div id="clients"></div>
+        <div class="ligne">
+            <button class="btn btn-default" id="avant">Précédent</button>
+            <button class="btn btn-default" id="apres">Suivant</button>
+        </div>
+    </div>
+    <template id="client">
+        <section class="table-responsive panneau">
+            <h2></h2>
+            <p class="contact"></p>
+            <p class="usage"></p>
+            <p class="etat"></p>
+            <form>
+                <div class="ligne">
+                    <label>Par minute<input class="form-control" type="number" min="1" max="1000000" required name="minute"></label>
+                    <label>Par heure<input class="form-control" type="number" min="1" max="1000000" required name="heure"></label>
+                    <label>Par jour<input class="form-control" type="number" min="1" max="1000000" required name="jour"></label>
+                </div>
+                <div class="ligne actions"></div>
+            </form>
+        </section>
+    </template>
+</main>
+</body>
+</html>

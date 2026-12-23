@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="referrer" content="no-referrer">
+    <title>Accès développeur · Greg</title>
+    <link rel="icon" href="../images/favicon.svg">
+    <link rel="stylesheet" href="../css/greg5.css?v=mobile-tableau">
+    <link rel="stylesheet" href="../css/bootstrap.css">
+    <link rel="stylesheet" href="../css/competition.css?v=podium2">
+    <link rel="stylesheet" href="../css/site-navigation.css">
+    <link rel="stylesheet" href="api.css?v=2">
+    <script src="../js/site-navigation.js" defer></script>
+    <script src="portail.js?v=2" defer></script>
+</head>
+<body class="competition-page">
+<!-- MENU GREG -->
+<main class="competition-layout">
+    <header class="competition-heading">
+        <h4>API Greg</h4>
+        <h5>Compétitions, classements, arbitres, matchs et résultats</h5>
+        <div class="competition-view-title">
+            <h1>Accès développeur</h1>
+            <div class="btn-group" role="group" aria-label="Outils API">
+                <a class="btn btn-default" href="test.html">Tester l’API</a>
+                <a class="btn btn-default" href="admin.html">Admin</a>
+            </div>
+        </div>
+    </header>
+    <p id="message" class="alert alert-danger" role="status" hidden></p>
+    <section class="table-responsive panneau" id="suivi" hidden>
+        <h5>Suivi de la demande</h5>
+        <p id="statut"></p>
+        <div id="prive" hidden>
+            <p>Conserve ce lien privé. Il permet de récupérer la clé après validation. Aucun e-mail ne sera envoyé.</p>
+            <code id="lien"></code>
+            <button class="btn btn-primary" id="actualiser">Actualiser le statut</button>
+        </div>
+        <button class="btn btn-primary" id="retirer" hidden>Afficher ma clé une seule fois</button>
+        <code id="cle" hidden></code>
+    </section>
+    <div class="grille">
+        <section class="table-responsive" id="documentation">
+            <h5>Requêtes GET</h5>
+            <table class="table table-striped table-hover">
+                <thead><tr class="overheader"><th>Adresse</th><th>Données</th></tr></thead>
+                <tbody>
+                    <tr><td>/api/v1/competitions</td><td>Compétitions par date</td></tr>
+                    <tr><td>/api/v1/competitions/27809</td><td>Fiche de l’épreuve</td></tr>
+                    <tr><td>/api/v1/competitions/27809/classement</td><td>Classement final</td></tr>
+                    <tr><td>/api/v1/competitions/27809/arbitres</td><td>Arbitres de l’épreuve</td></tr>
+                    <tr><td>/api/v1/competitions/27809/matchs</td><td>Matchs de l’épreuve</td></tr>
+                    <tr><td>/api/v1/competitions/27809/resultats</td><td>Résultats, non classés compris</td></tr>
+                    <tr><td>/api/v1/arbitres</td><td>Arbitres des compétitions publiées</td></tr>
+                    <tr><td>/api/v1/matchs</td><td>Tous les matchs enregistrés</td></tr>
+                    <tr><td>/api/v1/resultats</td><td>Épreuves par dernière mise à jour</td></tr>
+                </tbody>
+            </table>
+            <div class="notice">
+                <p>Remplace 27809 par l’identifiant de la compétition. Les listes acceptent <b>page</b> et <b>limite</b> (25 par défaut, 100 maximum). Le champ <b>suite</b> indique si une autre page est disponible.</p>
+                <p>Les listes de compétitions et de résultats acceptent les filtres <b>annee</b> et <b>lieu</b> exact.</p>
+                <code>curl -H "Authorization: Bearer $GREG_API_KEY" "https://greg.escrime-info.com/api/v1/competitions?annee=2026&amp;lieu=Melun"</code>
+                <p>Le quota est commun à toutes les requêtes. En cas de réponse 429, attends le délai en secondes indiqué par <b>Retry-After</b>.</p>
+            </div>
+        </section>
+        <section class="table-responsive panneau" id="inscription">
+            <h5>Demander une clé</h5>
+            <form id="demande">
+                <label>Nom<input class="form-control" name="application" required maxlength="100" autocomplete="name"></label>
+                <label>E-mail de contact<input class="form-control" type="email" name="email" required maxlength="190" autocomplete="email"></label>
+                <label>Utilisation prévue<textarea class="form-control" name="usage" rows="5" required maxlength="800" placeholder="Décris ton projet et la fréquence des appels."></textarea></label>
+                <p>L’accès est gratuit après validation. Une seule clé donne accès à toutes les données proposées ici.</p>
+                <p>Greg conserve ces informations pour gérer ton accès. Garde le lien privé affiché après l’envoi.</p>
+                <button class="btn btn-primary">Envoyer la demande</button>
+            </form>
+        </section>
+    </div>
+</main>
+</body>
+</html>

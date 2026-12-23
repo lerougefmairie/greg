@@ -33,12 +33,13 @@ $libellesStatut = ['DNS' => 'DNS', 'MED' => 'MED', 'F' => 'F', 'A' => 'A', 'E' =
       <?php require __DIR__ . '/../_competition_view_heading.php'; ?>
     </center>
     <?php foreach (($data['tours'] ?? []) as $tour): ?>
-      <h5>Tour n° <?= h((string)($tour['id'] ?? '')) ?></h5>
+      <?php $numeroTour = preg_replace('/^(?:Tour\s*)?n[°º]\s*/iu', '', trim((string)($tour['id'] ?? ''))); ?>
+      <h5>Tour n°<?= h($numeroTour) ?></h5>
       <?php foreach ($tour['poules'] as $poule): ?>
         <div class="table-responsive">
           <table class="table table-striped table-hover">
             <caption>
-              Tour n° <?= h($tour['id']) ?> - Poule n°<?= h($poule['id']) ?>
+              Tour n°<?= h($numeroTour) ?> - Poule n°<?= h($poule['id']) ?>
               <?php if ($poule['arbitre'] !== ''): ?>
                 - Arbitre : <?= h($poule['arbitre']) ?>
               <?php endif; ?>
@@ -92,7 +93,7 @@ $libellesStatut = ['DNS' => 'DNS', 'MED' => 'MED', 'F' => 'F', 'A' => 'A', 'E' =
       <?php endforeach; ?>
       <hr/>
       <div class="table-responsive">
-        <h5>Classement à l'issue du tour n° <?= h($tour['id']) ?></h5>
+        <h5>Classement à l'issue du tour n°<?= h($numeroTour) ?></h5>
         <table class="table table-striped table-hover sortable">
           <tr class="overheader">
             <th class="centre">Pl.</th>

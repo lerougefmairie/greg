@@ -1,6 +1,12 @@
 <?php // Composant commun aux pages publiques et aux competitions.
 $isSiteNavigation = !empty($siteNavigation);
+$tournoi = isset($data['tournoi']) ? $data['tournoi'] : array();
+if ($tournoi)
+    $lieuTournoi = lieuTournoi($params['metadata']['lieu']);
 ?>
+<?php if ($tournoi): ?>
+<link rel="stylesheet" href="css/tournoi.css">
+<?php endif; ?>
 <nav class="navbar navbar-default">
   <div class="container-fluid">
     <div class="navbar-header">
@@ -11,24 +17,47 @@ $isSiteNavigation = !empty($siteNavigation);
         <span class="icon-bar"></span>
         <span class="icon-bar"></span>
       </button>
-      <a class="navbar-brand" href="https://www.escrime-info.com">
+      <a class="navbar-brand" href="https://greg.escrime-info.com">
         <img class="greg-logo" alt="Greg escrime-info" src="images/greg.png" width="90" height="46">
       </a>
     </div>
     <div class="collapse navbar-collapse" id="navbar-main">
       <ul class="nav navbar-nav">
         <?php if ($isSiteNavigation): ?>
-          <?php $sitePage = basename($_SERVER['SCRIPT_NAME'] ?? ''); ?>
+          <?php $sitePage = basename(isset($_SERVER['SCRIPT_NAME']) ? $_SERVER['SCRIPT_NAME'] : ''); ?>
           <?php foreach (['competitions.php' => 'Derni&#232;res comp&#233;titions', 'ChercheEpreuve.php' => 'Comp&#233;titions', 'ChercheTireur.php' => 'Tireurs', 'ChercheArbitre.php' => 'Arbitres'] as $href => $title): ?>
           <li<?= $sitePage === $href ? ' class="active"' : '' ?>><a href="<?= $href ?>"><?= $title ?></a></li>
           <?php endforeach; ?>
         <?php else: ?>
+        <?php if ($tournoi): ?>
+            <li class="dropdown" id="tournoi">
+                <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button"
+                   aria-haspopup="true" aria-expanded="false">Tournoi <span class="caret"></span></a>
+                <ul class="dropdown-menu">
+                    <li class="dropdown-header"><?= htmlspecialchars($lieuTournoi, ENT_QUOTES, 'UTF-8') ?> · <?= count($tournoi) ?> compétitions</li>
+                    <?php foreach ($tournoi as $idTournoi => $competitionTournoi): ?>
+                        <li>
+                            <a href="index.php?epreuve=<?= (int)$idTournoi ?>"
+                               title="<?= htmlspecialchars($competitionTournoi['libelle'], ENT_QUOTES, 'UTF-8') ?>"
+                               <?= $idTournoi == $params['epreuve'] ? 'aria-current="page"' : '' ?>>
+                                <?= htmlspecialchars($competitionTournoi['titre'], ENT_QUOTES, 'UTF-8') ?>
+                                <small><?= htmlspecialchars($competitionTournoi['detail'], ENT_QUOTES, 'UTF-8') ?></small>
+                            </a>
+                        </li>
+                    <?php endforeach; ?>
+                </ul>
+            </li>
+        <?php endif; ?>
         <?php foreach ([
           'Inscrits'    => 'Inscrits',
           'Poules'      => 'Poules',
           'Tableau'=> 'Tableau',
           'Classement'  => 'Classement Final',
+          'Arbitres'    => 'Arbitres',
+          'Medailles'   => 'Médailles',
         ] as $mode => $label):
+          if ($mode === 'Medailles' && !$tournoi) continue;
+          if ($mode === 'Arbitres' && empty($data['availableModes']['Arbitres'])) continue;
           if (isset($data['availableModes']) && empty($data['availableModes'][$mode])) continue;
         ?>
           <li<?= $activeMode === $mode ? ' class="active"' : '' ?>>
@@ -63,6 +92,7 @@ $isSiteNavigation = !empty($siteNavigation);
             <li><a class="pdf" href="dossier.php?<?= htmlspecialchars(http_build_query(isset($params['fichier']) ? ['fichier' => $params['fichier']] : ['epreuve' => $epreuve]), ENT_QUOTES, 'UTF-8') ?>">Fichier PDF</a></li>
             <li><a class="fff" href="index.php?<?= htmlspecialchars(http_build_query(isset($params['fichier']) ? ['fichier' => $params['fichier']] : ['epreuve' => $epreuve]), ENT_QUOTES, 'UTF-8') ?>&amp;mode=fff">Fichier FFF</a></li>
             <?php endif; ?>
+            <li><a href="/api/">API</a></li>
           </ul>
         </li>
       </ul>

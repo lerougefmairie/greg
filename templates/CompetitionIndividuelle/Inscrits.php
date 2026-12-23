@@ -7,7 +7,6 @@ $epreuve  = (int)($params['epreuve'] ?? 0);
 $tireurs  = $data['tireurs'] ?? [];
 
 
-$arbitres = $data['arbitres'] ?? [];
 
 
 
@@ -209,96 +208,8 @@ if (!function_exists('drapeau')) {
 
 
 
-  <br/><hr/>
-
-
-
-
-
-  <!-- Arbitres -->
-
-
-  <h5><?= count($arbitres) ?> Arbitres</h5>
-
-
-  <div class="table-responsive">
-
-
-    <table class="table table-striped table-hover sortable">
-
-
-      <tr class="overheader">
-
-
-        <th class="centre">Nom</th>
-
-
-        <th class="centre3 sorttable_nosort">Prénom</th>
-
-
-        <th class="centre">Club</th>
-
-
-        <th class="centre">Catégorie</th>
-
-
-        <th class="centre">Diplôme</th>
-
-
-        <th class="centre3 sorttable_nosort">Nation</th>
-
-
-      </tr>
-
-
-      <?php foreach ($arbitres as $a): ?>
-
-
-        <tr>
-
-
-          <td class="centre"><?= h($a['nom']) ?></td>
-
-
-          <td class="centre3"><?= h($a['prenom']) ?></td>
-
-
-          <td class="centre"><?= h($a['club']) ?></td>
-
-
-          <td class="centre"><?= h($a['categorie']) ?></td>
-
-
-          <td class="centre"><?= h($a['diplome']) ?></td>
-
-
-          <td class="centre"><?= drapeau($a['nation']) ?></td>
-
-
-        </tr>
-
-
-      <?php endforeach; ?>
-
-
-    </table>
-
-
-    <br/>
-
-
-  </div>
-
-
-
-
-
+  <!-- Les arbitres disposent de leur propre onglet. -->
 </div>
-
-
-
-
-
 </main>
 </body>
 

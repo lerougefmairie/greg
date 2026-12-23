@@ -43,7 +43,7 @@ function scorePoule(array $scores, int $iden, int $adversaire): string
     $classement   = $tour['classement'];   // [ref => ['rangFinal', 'statut']]
 ?>
     <!-- ===== TOUR <?= htmlspecialchars($tourId) ?> ===== -->
-    <h5>Tour n° <?= htmlspecialchars($tourId) ?></h5>
+    <h5>Tour n°<?= htmlspecialchars($tourId) ?></h5>
     <?php foreach ($tour['poules'] as $poule):
         $nbEquipes = count($poule['equipes']);
     ?>
@@ -51,7 +51,7 @@ function scorePoule(array $scores, int $iden, int $adversaire): string
     <div class="table-responsive">
         <table class="table table-striped table-hover">
             <caption>
-                Tour n° <?= htmlspecialchars($tourId) ?> — Poule n°<?= htmlspecialchars($poule['id']) ?>
+                Tour n°<?= htmlspecialchars($tourId) ?> — Poule n°<?= htmlspecialchars($poule['id']) ?>
                 <?php if ($poule['arbitre'] !== ''): ?>
                     — Arbitre : <?= htmlspecialchars($poule['arbitre']) ?>
                 <?php endif ?>
@@ -91,7 +91,7 @@ function scorePoule(array $scores, int $iden, int $adversaire): string
                          alt="<?= $nation ?>" title="<?= $nation ?>">
                 </td>
                 <!-- Nom équipe -->
-                <td style="text-align:center"><span class="team-row-name" data-parcours="<?= teamUrl($params, (int)$ref) ?>"><?= $nom ?></span></td>
+                <td style="text-align:center" data-membres="<?= membresRechercheEquipe($equipe) ?>"><span class="team-row-name" data-parcours="<?= teamUrl($params, (int)$ref) ?>"><?= $nom ?></span></td>
                 <!-- Scores contre chaque adversaire -->
                 <?php foreach ($poule['equipes'] as $adv):
                     $advRef = $adv['ref'];
@@ -127,7 +127,7 @@ function scorePoule(array $scores, int $iden, int $adversaire): string
     <br><hr>
     <!-- ===== CLASSEMENT DU TOUR ===== -->
     <div class="table-responsive">
-        <h5>Classement à l'issue du tour n° <?= htmlspecialchars($tourId) ?></h5>
+        <h5>Classement à l'issue du tour n°<?= htmlspecialchars($tourId) ?></h5>
         <table class="table table-striped table-hover sortable">
             <tr class="overheader">
                 <th class="centre">Pl.</th>
@@ -193,7 +193,7 @@ function scorePoule(array $scores, int $iden, int $adversaire): string
                     <img src="./images/drapeaux/<?= $nation ?>.png"
                          alt="<?= $nation ?>" title="<?= $nation ?>">
                 </td>
-                <td style="text-align:center"><span class="team-row-name" data-parcours="<?= teamUrl($params, (int)$ref) ?>"><?= $nom ?></span></td>
+                <td style="text-align:center" data-membres="<?= membresRechercheEquipe($equipe) ?>"><span class="team-row-name" data-parcours="<?= teamUrl($params, (int)$ref) ?>"><?= $nom ?></span></td>
                 <td style="text-align:center"><b><?= $inactive ? '' : $ratioV ?></b></td>
                 <td style="text-align:center"><?= $inactive ? '' : $stats['td'] ?></td>
                 <td style="text-align:center"><?= $inactive ? '' : $stats['tr'] ?></td>

@@ -161,9 +161,6 @@
 .competition-layout table.table tr.podium-gold > td { background:#fbf0cc; border-bottom-color:#ebdca9; }
 .competition-layout table.table tr.podium-silver > td { background:#edf0f4; border-bottom-color:#d8dee6; }
 .competition-layout table.table tr.podium-bronze > td { background:#f3e3d5; border-bottom-color:#e4ccba; }
-.competition-layout table.table tr.podium-gold:hover > td { background:#f5e5b1; }
-.competition-layout table.table tr.podium-silver:hover > td { background:#e1e6ed; }
-.competition-layout table.table tr.podium-bronze:hover > td { background:#ebd4c1; }
 .competition-layout table.table tr.podium-gold > td:first-child { color:#886514; font-weight:700; }
 .competition-layout table.table tr.podium-silver > td:first-child { color:#586574; font-weight:700; }
 .competition-layout table.table tr.podium-bronze > td:first-child { color:#8c5637; font-weight:700; }
@@ -257,3 +254,11 @@
 .bracket-match-meta .match-time { flex:0 0 auto; }
 .bracket-match-meta .match-piste { flex:0 1 auto; min-width:0; }
 
+
+@media screen and (max-width:767px) {
+    .competition-tableau .competition-layout { padding:0 4px; }
+    .competition-tableau .competition-heading { margin:0 8px; }
+    .competition-tableau .bracket-continuous { padding:16px 4px; }
+    /* Le pas des colonnes est de 360 px pour des matchs de 320 px. */
+    .competition-tableau .bracket-continuous .root { margin-left:-40px; }
+}

@@ -1,0 +1,88 @@
+.competition-view-title { flex-wrap:wrap; }
+.recherche-competition { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-left:auto; max-width:100%; }
+.competition-layout .recherche-competition input,
+.competition-layout .recherche-competition select {
+    margin:0; max-width:100%; min-width:0; height:34px; padding:6px 10px;
+    background:white; border:1px solid #cedae7; border-radius:6px; color:#243449; font:14px Arial,sans-serif;
+}
+#etat-recherche { font:13px Arial,sans-serif; color:#486689; }
+#etat-recherche:empty { display:none; }
+.competition-layout table.table tr.recherche-trouvee td:first-child,
+.competition-layout table.table tr.recherche-trouvee td:nth-child(-n+5):not(.pool-victory),
+.competition-layout .tireur .intitule.recherche-trouvee { background:#ffe29a !important; color:#243449; }
+#activite-arbitres th, #activite-arbitres td { white-space:nowrap; padding:11px 5px; }
+#activite-arbitres td:nth-child(-n+5) { white-space:normal; overflow-wrap:anywhere; max-width:145px; }
+#activite-arbitres tr[data-activite] td:last-child { background:#e6eff9; color:#345a82; font-weight:bold; }
+#activite-arbitres th[tabindex] { cursor:pointer; }
+#activite-arbitres th[tabindex]::after { content:" ▴▾"; }
+#activite-arbitres th[aria-sort=ascending]::after { content:" ▴"; }
+#activite-arbitres th[aria-sort=descending]::after { content:" ▾"; }
+#activite-arbitres tr.avec-matchs { cursor:pointer; }
+.ouvrir-matchs { background:none; border:0; color:inherit; font:inherit; padding:0; }
+.ouvrir-matchs:enabled::before { content:"›"; display:inline-block; margin-right:12px; color:#527caa; }
+.ouvrir-matchs[aria-expanded=true]::before { transform:rotate(90deg); }
+.ouvrir-matchs:disabled { cursor:default; opacity:1; }
+#activite-arbitres .detail-arbitre > td {
+    background:#f6f9fd; color:#243449; text-align:left; max-width:none;
+    padding:0; font:13px/1.5 Arial,sans-serif;
+}
+.match-arbitre {
+    display:grid; align-items:center; gap:8px; padding:11px 8px;
+    grid-template-columns:1.2fr 1fr 1fr 2fr 80px 2fr;
+    border-bottom:1px solid #e6edf5; overflow-wrap:anywhere;
+}
+.match-arbitre:has(a) { grid-template-columns:1.2fr 1fr 1fr 2fr 80px 2fr 3fr; }
+.match-arbitre span:nth-child(4), .match-arbitre a { text-align:right; }
+.match-arbitre span:nth-child(5) { text-align:center; font-weight:bold; }
+@media(max-width:767px) {
+    .match-arbitre,.match-arbitre:has(a) { grid-template-columns:1fr 85px 1fr; width:100%; }
+    .match-arbitre span:nth-child(2) { text-align:center; }
+    .match-arbitre span:nth-child(3) { text-align:right; }
+    .match-arbitre a { grid-column:1 / -1; text-align:left; }
+}
+@media(max-width:1150px) {
+    #activite-arbitres th, #activite-arbitres td { padding:10px 3px; font-size:12px; }
+    #activite-arbitres th { font-size:11px; }
+    .competition-arbitres .table-responsive { padding:6px; }
+}
+@media(max-width:940px) {
+    #activite-arbitres th[tabindex]::after { display:block; line-height:10px; }
+    #activite-arbitres th { font-size:10px; }
+    #activite-arbitres th, #activite-arbitres td { padding:9px 2px; }
+}
+@media(max-width:600px) {
+    .recherche-competition, .competition-layout .recherche-competition input,
+    .competition-layout .recherche-competition select { width:100%; }
+}
+
+@media screen and (max-width:767px), screen and (pointer:coarse) {
+    .competition-layout .recherche-competition input,
+    .competition-layout .recherche-competition select { height:42px; font-size:16px; }
+}
+@media screen and (max-width:767px) {
+    .competition-arbitres .recherche-competition,
+    .competition-arbitres .recherche-competition input,
+    .competition-arbitres .recherche-competition select { width:100%; }
+
+    .competition-arbitres .table-responsive {
+        padding:0;
+        overflow-x:auto;
+        container-type:inline-size;
+    }
+    #activite-arbitres tr[data-activite] > td, #activite-arbitres .overheader th {
+        max-width:none;
+        padding:11px 9px;
+        white-space:nowrap;
+        font-size:13px;
+    }
+    #activite-arbitres th[tabindex]::after { display:inline; }
+    #activite-arbitres .detail-arbitre > td { white-space:normal; }
+    .match-arbitre {
+        position:sticky;
+        left:0;
+        width:calc(100vw - 42px);
+        width:100cqw;
+    }
+    .match-arbitre { grid-template-columns:minmax(0,1fr) 72px minmax(0,1fr); gap:5px; }
+    .match-arbitre span:nth-child(-n+3) { color:#526883; font-size:12px; }
+}

@@ -8,7 +8,7 @@ require_once __DIR__ . '/EpreuveParser.php';
 require_once __DIR__ . '/Renderer.php';
 
 require_once __DIR__ . '/CompetitionSource.php';
-const MODES_AUTORISES = ['Classement', 'Inscrits', 'Poules', 'Tableau', 'Parcours', 'fff'];
+const MODES_AUTORISES = ['Classement', 'Inscrits', 'Arbitres', 'Medailles', 'Poules', 'Tableau', 'Parcours', 'fff'];
 if (!isset($_GET['epreuve']) && !isset($_GET['fichier'])) {
     header('Location: competitions.php', true, 302);
     exit;
@@ -41,6 +41,23 @@ try {
     $params = array_merge($params, $sourceParams);
     $parser = new EpreuveParser($xml);
     $data   = $parser->parse($mode, $params);
+
+    if ($mode !== 'fff')
+    {
+        require_once __DIR__ . '/templates/tournoi.php';
+        preparerTournoi($data, $params, $mode);
+    }
+    if ($mode === 'Arbitres' && empty($data['activites']))
+    {
+        http_response_code(404);
+        exit('Aucun arbitre renseigné.');
+    }
+
+    if ($mode === 'Medailles' && empty($data['tournoi']))
+    {
+        http_response_code(404);
+        exit('Aucun tournoi associé à cette épreuve.');
+    }
 
     $renderer = new Renderer();
     echo $renderer->render($parser->doctype, $mode, $data, $params);
