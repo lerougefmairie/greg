@@ -469,7 +469,7 @@ function EnregistreMatchsIndividuel($conn, $idepreuve)
                             $stmt->execute();
                             $idmatch = $stmt -> insert_id;
                             $stmt->close();
-                            $sql = "delete from partiearbitre where match = " . $idmatch;
+                            $sql = "delete from partiearbitre where partie = " . $idmatch;
                             $conn->query($sql);
                             
                             foreach ($poule->Arbitre as $arbitre)  {
@@ -525,7 +525,7 @@ function EnregistreMatchsIndividuel($conn, $idepreuve)
                             $stmt->execute();
                             $idmatch = $stmt -> insert_id;
                             $stmt->close();
-                            $sql = "delete from partiearbitre where match = " . $idmatch;
+                            $sql = "delete from partiearbitre where partie = " . $idmatch;
                             $conn->query($sql);
                             
                             foreach ($match->Arbitre as $arbitre)  {
@@ -652,7 +652,7 @@ function EnregistreMatchsEquipe($conn, $idepreuve)
 
                             $idpartie = $conn->insert_id;
 
-                            $sql = "delete from partiearbitre where match = " . $idpartie;
+                            $sql = "delete from partiearbitre where partie = " . $idpartie;
                             $conn->query($sql);
                             
                             foreach ($poule->Arbitre as $arbitre)  {
@@ -745,7 +745,7 @@ function EnregistreMatchsEquipe($conn, $idepreuve)
 
                             $idpartie = $conn->insert_id;
 
-                            $sql = "delete from partiearbitre where match = " . $idpartie;
+                            $sql = "delete from partiearbitre where partie = " . $idpartie;
                             $conn->query($sql);
                             
                             foreach ($match->Arbitre as $arbitre)  {
